@@ -240,6 +240,14 @@ pre.code.out{background:var(--sunk);color:var(--fg);font-size:13px}
 #rcal a:hover{color:var(--accent)}
 @media (max-width:820px){.pars{grid-template-columns:minmax(0,1fr)}}
 main p a,main .note a,main li a{color:var(--accent)}
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0}
+details.qa summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;list-style:none;font-weight:500}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa[open] summary{border-bottom:1px solid var(--line)}
+details.qa .qa-a{padding:12px 16px 14px 44px;color:var(--fg)}
+details.qa code{font-family:var(--mono);font-size:.88em;background:var(--sunk);padding:1px 5px;border-radius:4px}
+.qa-ok input{width:18px;height:18px;accent-color:var(--accent);margin-top:2px}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 </style>
@@ -284,6 +292,8 @@ main p a,main .note a,main li a{color:var(--accent)}
     <div class="cell dark"><b>No entra</b><span>Hilos virtuales (apartado 5). Tampoco salen en sus apuntes semáforos ni pools (<code>Semaphore</code>, <code>ExecutorService</code>) ni <code>wait()</code>/<code>notify()</code> a mano.</span></div>
   </div>
   <div class="note"><b>Importante:</b> la parte práctica de la prueba cuenta como la <b>práctica evaluable del Tema 2</b>. Lo que más nota da es escribir hilos sin mirar: sobre todo los tipos 3 a 6 del Tema 2.</div>
+
+  <div class="note ok"><b>Para la teoría:</b> después de este resumen, repasa las <a href="#x1" data-go="x1">91 preguntas de repaso del profesor</a>, con respuesta. Salen al final de cada apartado de sus apuntes.</div>
 
   <h2><span class="tag">Teoría</span> Tema 1 · Procesos</h2>
   <div class="tbl"><table>
@@ -385,6 +395,137 @@ main p a,main .note a,main li a{color:var(--accent)}
 
   <h2><span class="tag">Test</span> Simulacro de teoría (Temas 1 y 2)</h2>
   <div data-quiz="x0"></div>
+</section>
+
+<!-- =============== PREGUNTAS DE REPASO DEL PROFESOR =============== -->
+<section data-block="x1" hidden>
+  <div class="eyebrow">Prueba de los Temas 1 y 2 · Teoría</div>
+  <h1>Las 91 preguntas de repaso del profesor</h1>
+  <p class="lead">Cada apartado de sus apuntes acaba con unas preguntas de repaso: son las mejores candidatas para la parte de teoría. Aquí están todas, con una respuesta corta. Intenta contestar en voz alta o en papel <b>antes</b> de abrirla, y marca las que ya sabes.</p>
+  <p class="status" id="qaS"></p>
+  <h2><span class="tag">Repaso</span> Tema 1 · 1. Programa, proceso, servicio e hilo</h2>
+  <p><a href="#b1" data-go="b1">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="0"></label><span>¿Qué diferencia hay entre un programa y un proceso? Pon un ejemplo con una aplicación que uses a diario.</span></summary><div class="qa-a">El programa es el fichero con las instrucciones en disco; el proceso es ese programa en ejecución, con su PID, memoria y estado. Ejemplo: WhatsApp Desktop instalado es un programa; al abrirlo, el SO crea un proceso. Si abres dos ventanas del navegador puede haber un programa y varios procesos.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="1"></label><span>¿Qué cuatro zonas tiene la memoria de un proceso? ¿En cuál se guarda un objeto creado con <code>new</code>?</span></summary><div class="qa-a">Código (instrucciones), datos (variables globales y <code>static</code>), heap (memoria pedida en ejecución) y pila (llamadas, parámetros y variables locales). Un objeto creado con <code>new</code> va al <b>heap</b>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="2"></label><span>¿Para qué sirve el contador de programa del PCB?</span></summary><div class="qa-a">Guarda por qué instrucción iba el proceso. En un cambio de contexto se guarda en el PCB y, al volver a la CPU, el proceso sigue exactamente donde lo dejó.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="3"></label><span>Si cierras la terminal desde la que has lanzado un programa con <code>nohup</code>, ¿qué tipo de proceso queda? ¿Quién pasa a ser su padre?</span></summary><div class="qa-a">Queda <b>huérfano</b>: su padre (la terminal) ha terminado. Lo adopta el proceso con PID 1 (<code>init</code>/<code>systemd</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="4"></label><span>¿Por qué un servicio no tiene ventana? ¿Cómo lo reiniciarías en tu sistema operativo?</span></summary><div class="qa-a">Porque funciona en segundo plano, arranca con el sistema y atiende peticiones aunque nadie haya iniciado sesión: no interactúa con el usuario. En Windows: <code>services.msc</code> o <code>Restart-Service Spooler</code>. En Linux: <code>systemctl restart ssh</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="5"></label><span>Indica dos ventajas de los hilos frente a los procesos y una ventaja de los procesos frente a los hilos.</span></summary><div class="qa-a">Hilos: se crean mucho más rápido (microsegundos) y se comunican directamente compartiendo memoria. Procesos: están aislados, así que si uno falla no tumba a los demás.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 1 · 2. Concurrente, paralela y distribuida</h2>
+  <p><a href="#b2" data-go="b2">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="6"></label><span>Explica con tus palabras la diferencia entre concurrencia y paralelismo. Usa un ejemplo de la vida diaria.</span></summary><div class="qa-a">Concurrencia: varias tareas en curso que se turnan (un cocinero que alterna entre dos platos). Paralelismo: se ejecutan en el mismo instante (dos cocineros, uno por plato).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="7"></label><span>Si un ordenador tiene un solo núcleo, ¿puede ejecutar programas concurrentes? ¿Y paralelos?</span></summary><div class="qa-a">Concurrentes sí (el SO reparte turnos cada pocos milisegundos). Paralelos no: hacen falta varios núcleos.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="8"></label><span>¿Por qué la concurrencia mejora el rendimiento aunque haya un solo núcleo, si los procesos esperan al disco o a la red?</span></summary><div class="qa-a">Porque mientras un proceso está bloqueado esperando la E/S no usa la CPU, y el SO se la da a otro. La CPU no se queda parada.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="9"></label><span>Un programa tiene un 50 % de código paralelizable. ¿Cuál es la aceleración máxima que puede conseguir con infinitos núcleos?</span></summary><div class="qa-a">Ley de Amdahl: 1 / (1 − p) = 1 / 0,5 = <b>2 veces</b>. La parte secuencial siempre tarda lo mismo.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="10"></label><span>Indica una ventaja y un inconveniente de la programación distribuida frente a la paralela.</span></summary><div class="qa-a">Ventaja: escala añadiendo máquinas y tolera que caiga un nodo. Inconveniente: la red es lenta y puede fallar, y sincronizar ordenadores sin memoria compartida es difícil.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="11"></label><span>¿Es lo mismo multitarea que multiprocesamiento? Justifica tu respuesta.</span></summary><div class="qa-a">No. Multitarea es que el SO tenga varias tareas en curso (se puede con un núcleo, como Windows 95). Multiprocesamiento es tener varios núcleos o procesadores (hardware).</div></details>
+  <h2><span class="tag">Repaso</span> Tema 1 · 3. Estados de un proceso</h2>
+  <p><a href="#b3" data-go="b3">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="12"></label><span>¿Qué diferencia hay entre un proceso listo y uno bloqueado? ¿Cuál de los dos podría usar la CPU si se la dieran?</span></summary><div class="qa-a">El listo solo espera la CPU; el bloqueado espera un suceso (E/S, una tecla). Solo el <b>listo</b> podría usarla.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="13"></label><span>¿Por qué un proceso bloqueado no pasa directamente a ejecución cuando llega lo que esperaba?</span></summary><div class="qa-a">Porque la CPU puede estar ocupada por otro: pasa a listo y espera a que el planificador lo elija.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="14"></label><span>Un programa Java está parado en <code>Scanner.nextLine()</code>. ¿En qué estado está? ¿Qué transición se produce cuando pulsas Intro?</span></summary><div class="qa-a">Bloqueado (esperando E/S del teclado). Al pulsar Intro: Bloqueado → Listo.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="15"></label><span>Clasifica como limitado por CPU o por E/S: un compresor ZIP, un cliente de correo, un servidor de bases de datos, un programa que calcula decimales de π.</span></summary><div class="qa-a">ZIP: CPU. Cliente de correo: E/S. Servidor de bases de datos: E/S (espera disco y red). Decimales de π: CPU.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="16"></label><span>¿Qué es la hiperpaginación y por qué ralentiza el sistema?</span></summary><div class="qa-a">Cuando se abusa de la memoria virtual, el SO se pasa el tiempo moviendo datos entre RAM y disco (swap). El disco es miles de veces más lento que la RAM, así que todo va muy lento.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 1 · 4. Planificación de la CPU</h2>
+  <p><a href="#b4" data-go="b4">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="17"></label><span>¿Qué diferencia hay entre un planificador expropiativo y uno no expropiativo? ¿Cuál usan los sistemas operativos actuales?</span></summary><div class="qa-a">No expropiativo: el proceso usa la CPU hasta que termina o se bloquea. Expropiativo: el SO puede quitársela (fin de quantum, llega uno más prioritario). Los actuales son <b>expropiativos</b>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="18"></label><span>¿Qué es el efecto convoy? ¿Con qué algoritmo aparece?</span></summary><div class="qa-a">Los procesos cortos se quedan esperando detrás de uno largo, y la espera media se dispara. Aparece con <b>FCFS</b>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="19"></label><span>¿Qué es la inanición? ¿En qué algoritmos puede ocurrir y cómo se evita?</span></summary><div class="qa-a">Un proceso listo que nunca llega a ejecutarse porque siempre hay otro preferido. Ocurre en SJF, SRTF y prioridades. Se evita con <b>envejecimiento</b> (la prioridad sube mientras espera).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="20"></label><span>Repite el ejemplo de Round Robin (P1 8, P2 4, P3 1, todos en 0) con quantum de 4 ms. ¿Mejora o empeora la espera media? ¿Cuántos cambios de contexto hay?</span></summary><div class="qa-a">P1 0-4, P2 4-8 (termina), P3 8-9 (termina), P1 9-13. Esperas: P1 13 − 8 = 5, P2 4, P3 8. Media 17 / 3 = <b>5,67 ms</b>: empeora respecto a quantum 2 (4,67 ms). Hay 3 cambios entre procesos distintos (P1→P2, P2→P3, P3→P1), menos que con quantum 2.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="21"></label><span>¿Por qué no se usa un quantum de 1 microsegundo para que todo parezca más fluido?</span></summary><div class="qa-a">Porque cada cambio de contexto cuesta tiempo sin trabajo útil: con un quantum tan pequeño la CPU pasaría más tiempo cambiando de proceso que trabajando.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="22"></label><span>¿Qué datos se guardan en un cambio de contexto y dónde?</span></summary><div class="qa-a">El estado del proceso saliente: contador de programa, registros de la CPU, puntero de pila… Se guardan en su <b>PCB</b>, y se carga el PCB del entrante.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 1 · 5. Crear procesos en Java</h2>
+  <p><a href="#b5" data-go="b5">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="23"></label><span>¿Qué diferencia hay entre <code>ProcessBuilder</code> y <code>Process</code>? ¿De cuál es el método <code>start()</code>?</span></summary><div class="qa-a"><code>ProcessBuilder</code> prepara y lanza el proceso (comando, directorio, redirecciones). <code>Process</code> representa el hijo ya en marcha y permite controlarlo (esperar, leer, terminar). <code>start()</code> es de <b>ProcessBuilder</b> y devuelve un <code>Process</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="24"></label><span>¿Por qué hay que trocear el comando? ¿Qué pasa si no se hace?</span></summary><div class="qa-a">Porque <code>ProcessBuilder</code> no usa shell: el primer elemento es el programa y el resto, sus argumentos. Si no se trocea, busca un programa llamado como toda la cadena y <code>start()</code> lanza <code>IOException</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="25"></label><span>¿Para qué sirve <code>inheritIO()</code>? ¿Qué pasa con la salida del hijo si no se llama?</span></summary><div class="qa-a">Conecta la entrada, salida y errores del hijo a la consola del padre. Si no se llama, la salida va a una tubería y no se ve a menos que el padre la lea.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="26"></label><span>En el ejemplo del cocinero, ¿por dónde viajan los datos del padre al hijo? ¿Y la respuesta del hijo al padre?</span></summary><div class="qa-a">Del padre al hijo, por los <b>argumentos</b> de la línea de órdenes (<code>args</code>). La respuesta, por el <b>código de salida</b> (<code>System.exit(n)</code>, que el padre lee con <code>waitFor()</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="27"></label><span>Al abrir una web, ¿por qué el proceso termina enseguida aunque el navegador siga abierto?</span></summary><div class="qa-a">Porque el hijo es <code>open</code>/<code>xdg-open</code>/<code>cmd</code>, que solo pide al SO que abra la URL y termina. El navegador no es hijo nuestro.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="28"></label><span>¿Qué excepción lanza <code>start()</code> si el programa no existe? ¿Y <code>waitFor()</code> si interrumpen al padre?</span></summary><div class="qa-a"><code>IOException</code> y <code>InterruptedException</code>.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 1 · 6. Comunicar y controlar procesos</h2>
+  <p><a href="#b6" data-go="b6">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="29"></label><span>¿Con qué método lee el padre la salida estándar del hijo? ¿Por qué el nombre puede confundir?</span></summary><div class="qa-a">Con <code>getInputStream()</code> o <code>inputReader()</code>. Confunde porque se llama «input» siendo la salida del hijo: los nombres son desde el punto de vista del padre, para quien es una entrada.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="30"></label><span>Explica por qué un programa puede quedarse bloqueado si llama a <code>waitFor()</code> antes de leer la salida del hijo.</span></summary><div class="qa-a">La tubería tiene un búfer limitado. Si el hijo escribe mucho y se llena, se bloquea esperando que alguien lea; el padre está en <code>waitFor()</code> esperando que el hijo termine. Ninguno avanza.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="31"></label><span>¿Qué diferencia hay entre <code>redirectOutput(f)</code> y <code>redirectOutput(Redirect.appendTo(f))</code>?</span></summary><div class="qa-a">El primero sobrescribe el fichero (como <code>&gt;</code>); el segundo añade al final (como <code>&gt;&gt;</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="32"></label><span>Al enviar datos a la entrada de un hijo, ¿por qué hay que cerrar el flujo?</span></summary><div class="qa-a">Cerrar es la señal de fin de datos. Si no se cierra, el hijo sigue esperando más líneas y no termina nunca.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="33"></label><span>¿Qué diferencia hay entre <code>destroy()</code> y <code>destroyForcibly()</code>? ¿Qué código de salida da cada uno en Linux?</span></summary><div class="qa-a"><code>destroy()</code> pide terminar (SIGTERM) y el hijo puede cerrar ordenadamente: código <b>143</b>. <code>destroyForcibly()</code> lo mata sin aviso (SIGKILL): código <b>137</b>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="34"></label><span>Escribe con <code>ProcessHandle</code> un fragmento que muestre cuántos hijos tiene tu proceso.</span></summary><div class="qa-a"><code>System.out.println(ProcessHandle.current().children().count());</code></div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="35"></label><span>¿Qué mecanismo de IPC usarías para comunicar dos programas que están en ordenadores distintos?</span></summary><div class="qa-a"><b>Sockets</b>: funcionan por red.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 1. Proceso frente a hilo</h2>
+  <p><a href="#t1" data-go="t1">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="36"></label><span>¿Qué tiene cada hilo que no comparte con los demás hilos de su proceso?</span></summary><div class="qa-a">Su pila (variables locales y parámetros), su contador de programa, y su nombre, prioridad y estado.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="37"></label><span>Un hilo hace <code>int x = 5;</code> dentro de su tarea. ¿Puede verlo otro hilo? ¿Y si hace <code>contador++</code> sobre un <code>static int contador</code>?</span></summary><div class="qa-a"><code>x</code> no: es local y vive en su pila. El <code>static</code> sí es compartido: si varios lo incrementan a la vez hay condición de carrera.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="38"></label><span>¿Por qué un fallo en un hilo puede tumbar todo el proceso y un fallo en un proceso hijo no tumba al padre?</span></summary><div class="qa-a">Los hilos comparten la memoria del proceso; los procesos tienen memoria aislada.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="39"></label><span>¿Qué gana un programa CPU-bound con 100 hilos en un ordenador de 8 núcleos? ¿Y uno IO-bound?</span></summary><div class="qa-a">CPU-bound: nada respecto a 8 hilos; se turnan y encima pierde tiempo en cambios de contexto. IO-bound: mucho, porque los que esperan no gastan CPU y otros trabajan mientras.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="40"></label><span>Clasifica como CPU-bound o IO-bound: redimensionar 1000 fotos que ya están en disco; descargar 1000 fotos de Internet.</span></summary><div class="qa-a">Redimensionar: CPU-bound. Descargar: IO-bound.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 2. Crear hilos en Java</h2>
+  <p><a href="#t2" data-go="t2">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="41"></label><span>¿Por qué es preferible usar <code>Runnable</code> o una lambda en lugar de heredar de <code>Thread</code>?</span></summary><div class="qa-a">Porque Java solo permite heredar de una clase (la tuya puede necesitar heredar de otra) y porque separa la tarea del hilo que la ejecuta: el mismo <code>Runnable</code> sirve para varios hilos.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="42"></label><span>Llamas a <code>t.run()</code> dentro de un bucle de 10 vueltas. ¿Cuántos hilos se crean?</span></summary><div class="qa-a">Ninguno. <code>run()</code> se ejecuta como un método normal en el hilo actual.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="43"></label><span>¿Qué ocurre si llamas dos veces a <code>start()</code> sobre el mismo objeto <code>Thread</code>?</span></summary><div class="qa-a">La segunda lanza <code>IllegalThreadStateException</code>. Para repetir hay que crear otro <code>Thread</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="44"></label><span>¿Por qué no se puede usar la variable <code>i</code> del bucle dentro de la lambda?</span></summary><div class="qa-a">Porque una lambda solo puede usar variables locales que no cambian (efectivamente <code>final</code>), e <code>i</code> cambia en cada vuelta. Se copia antes: <code>int n = i;</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="45"></label><span>Tres hilos duermen 1 segundo cada uno. ¿Cuánto tarda el programa si haces <code>start(); join();</code> en el mismo bucle? ¿Y con dos bucles?</span></summary><div class="qa-a">En el mismo bucle, unos <b>3 s</b> (uno detrás de otro). Con dos bucles, unos <b>1 s</b> (a la vez).</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 3. Ciclo de vida de un hilo</h2>
+  <p><a href="#t3" data-go="t3">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="46"></label><span>¿Por qué en Java no existe un estado <code>RUNNING</code>?</span></summary><div class="qa-a">Porque quién usa la CPU lo decide el SO, no la JVM. Listo y en ejecución son los dos <code>RUNNABLE</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="47"></label><span>Un hilo hace <code>Thread.sleep(1000)</code>. ¿En qué estado está? ¿Está usando la CPU?</span></summary><div class="qa-a"><code>TIMED_WAITING</code>. No usa CPU.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="48"></label><span>El hilo <code>main</code> llama a <code>t.join()</code>. ¿Quién pasa a WAITING, <code>main</code> o <code>t</code>?</span></summary><div class="qa-a"><code>main</code>, que es el que espera.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="49"></label><span>¿Qué diferencia hay entre WAITING y TIMED_WAITING? Pon un método que lleve a cada uno.</span></summary><div class="qa-a">WAITING espera sin límite de tiempo (<code>join()</code>); TIMED_WAITING espera con un tiempo máximo (<code>sleep(ms)</code>, <code>join(ms)</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="50"></label><span>Un hilo espera en <code>scanner.nextLine()</code>. ¿Qué devuelve <code>getState()</code>? ¿Es lo que esperabas?</span></summary><div class="qa-a"><code>RUNNABLE</code>, no BLOCKED: para la JVM está ejecutando código nativo. En Java, BLOCKED solo significa esperar un cerrojo.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="51"></label><span>¿Por qué se eliminó <code>stop()</code>?</span></summary><div class="qa-a">Porque paraba el hilo en cualquier punto, incluso a mitad de modificar un objeto, y lo dejaba corrupto. Desde JDK 20 lanza <code>UnsupportedOperationException</code>; se usa <code>interrupt()</code>.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 4. Controlar hilos</h2>
+  <p><a href="#t4" data-go="t4">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="52"></label><span>¿A qué hilo duerme <code>otroHilo.sleep(1000)</code>?</span></summary><div class="qa-a">Al hilo <b>actual</b>, el que ejecuta esa línea: <code>sleep</code> es estático.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="53"></label><span>Llamas a <code>t.join(2000)</code> y vuelve. ¿Cómo sabes si <code>t</code> terminó o si se agotaron los 2 segundos?</span></summary><div class="qa-a">Con <code>t.isAlive()</code>: si sigue vivo, se agotó el tiempo.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="54"></label><span>Un hilo está en <code>sleep(5000)</code> y otro le llama a <code>interrupt()</code>. ¿Qué pasa?</span></summary><div class="qa-a">Se despierta en el acto con <code>InterruptedException</code> y la marca de interrupción se borra.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="55"></label><span>¿Por qué un <code>catch (InterruptedException e) { }</code> vacío dentro de un bucle impide que el hilo pare?</span></summary><div class="qa-a">Porque al saltar la excepción la marca se borra; si el <code>catch</code> no hace nada, el bucle sigue como si nadie hubiera pedido parar.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="56"></label><span>¿Por qué es peligroso que un hilo demonio escriba en un fichero?</span></summary><div class="qa-a">Porque la JVM lo corta sin avisar al terminar los hilos normales, y el fichero puede quedar a medias.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="57"></label><span>¿Qué pasa si llamas a <code>setDaemon(true)</code> después de <code>start()</code>?</span></summary><div class="qa-a">Lanza <code>IllegalThreadStateException</code>. Va siempre antes.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 6. Condición de carrera</h2>
+  <p><a href="#t7" data-go="t7">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="58"></label><span>¿Por qué <code>cuenta++</code> no es seguro con varios hilos, si es una sola línea de código?</span></summary><div class="qa-a">Porque son tres pasos (leer, sumar, escribir) y el planificador puede cambiar de hilo entre ellos.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="59"></label><span>Explica con una tabla cómo dos hilos pueden perder un incremento.</span></summary><div class="qa-a">A lee 5 · B lee 5 · A suma 6 · B suma 6 · A escribe 6 · B escribe 6. Dos incrementos y la variable solo sube uno.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="60"></label><span>¿Qué tres condiciones tienen que darse para que haya una condición de carrera?</span></summary><div class="qa-a">Varios hilos, un dato compartido y que al menos uno escriba.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="61"></label><span>Cinco hilos leen la misma lista de precios para mostrarla y nadie la modifica. ¿Hay condición de carrera?</span></summary><div class="qa-a">No: si todos solo leen, no hay problema.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="62"></label><span>En el cajero, ¿dónde empieza y dónde acaba la sección crítica? ¿Por qué no basta con proteger la resta?</span></summary><div class="qa-a">Desde el <code>if (saldo &gt;= cantidad)</code> hasta la resta, ambos incluidos. Si solo se protege la resta, los dos hilos ya han comprobado que había saldo y restan los dos.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="63"></label><span>¿Por qué estos errores son tan difíciles de detectar con pruebas?</span></summary><div class="qa-a">Porque dependen de cómo se intercalen los hilos: el programa puede ir bien cien veces y fallar la ciento uno, o fallar en otro ordenador.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 7. synchronized</h2>
+  <p><a href="#t7" data-go="t7">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="64"></label><span>¿Qué hace exactamente <code>synchronized (obj) { … }</code> al entrar y al salir?</span></summary><div class="qa-a">Al entrar coge el cerrojo de <code>obj</code> (si lo tiene otro, espera); al salir lo suelta, aunque salga por una excepción.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="65"></label><span>¿En qué estado está un hilo que espera para entrar en un bloque <code>synchronized</code>?</span></summary><div class="qa-a"><code>BLOCKED</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="66"></label><span>¿Qué cerrojo usa un método <code>synchronized</code>? ¿Y uno <code>static synchronized</code>?</span></summary><div class="qa-a"><code>this</code>; la clase (<code>Clase.class</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="67"></label><span>Cada hilo crea su propio objeto <code>Contador</code> y llama a <code>incrementar()</code>, que es <code>synchronized</code>. ¿Se protegen entre sí? ¿Por qué?</span></summary><div class="qa-a">No: cada objeto tiene su cerrojo, así que nadie espera a nadie. Todos deben usar el mismo objeto.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="68"></label><span>¿Por qué conviene que la sección crítica sea lo más pequeña posible?</span></summary><div class="qa-a">Porque mientras un hilo tiene el cerrojo los demás están parados: todo lo que metas dentro sin necesidad los hace esperar.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="69"></label><span>¿Qué pasa con el cerrojo si dentro del bloque <code>synchronized</code> salta una excepción?</span></summary><div class="qa-a">Se suelta automáticamente.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 8. Clases atómicas</h2>
+  <p><a href="#t8" data-go="t8">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="70"></label><span>¿Qué significa que una operación sea atómica?</span></summary><div class="qa-a">Que es indivisible: ningún otro hilo puede verla a medias.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="71"></label><span>¿Qué diferencia hay entre <code>incrementAndGet()</code> y <code>getAndIncrement()</code>?</span></summary><div class="qa-a">El primero suma y devuelve el valor nuevo (como <code>++x</code>); el segundo devuelve el antiguo y luego suma (como <code>x++</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="72"></label><span>¿Por qué un hilo nunca queda en estado BLOCKED al usar <code>AtomicInteger</code>?</span></summary><div class="qa-a">Porque no usa cerrojos: el procesador hace la operación de golpe con instrucciones especiales.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="73"></label><span>¿Podrías arreglar el cajero haciendo que <code>saldo</code> sea un <code>AtomicInteger</code> y usando <code>addAndGet(-cantidad)</code>? ¿Por qué?</span></summary><div class="qa-a">No: la resta sería atómica, pero el <code>if</code> y la resta siguen siendo dos pasos separados. Hace falta <code>synchronized</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="74"></label><span>Tienes que contar cuántos clientes ha atendido un servidor con muchos hilos. ¿Qué usarías?</span></summary><div class="qa-a">Un <code>AtomicInteger</code> compartido con <code>incrementAndGet()</code>.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 9. Lock</h2>
+  <p><a href="#t9" data-go="t9">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="75"></label><span>¿Qué diferencia hay entre <code>lock()</code> y <code>tryLock()</code>?</span></summary><div class="qa-a"><code>lock()</code> espera hasta conseguir el cerrojo; <code>tryLock()</code> no espera: devuelve <code>true</code> si lo coge y <code>false</code> si está ocupado.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="76"></label><span>¿Por qué el <code>unlock()</code> va siempre en un <code>finally</code>?</span></summary><div class="qa-a">Para que se suelte siempre, aunque haya un <code>return</code> o salte una excepción.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="77"></label><span>¿Qué pasa si un hilo hace <code>lock()</code> y nunca hace <code>unlock()</code>?</span></summary><div class="qa-a">El cerrojo se queda cogido y los demás hilos que hagan <code>lock()</code> esperan para siempre.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="78"></label><span>En la taquilla, ¿por qué quedan entradas sin vender aunque hay cuatro clientes?</span></summary><div class="qa-a">Porque usan <code>tryLock()</code>: los que llegan mientras otro compra la ven ocupada y se van sin esperar.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="79"></label><span>Si <code>synchronized</code> hace lo mismo y es más seguro, ¿cuándo usarías un <code>ReentrantLock</code>? Pon un ejemplo.</span></summary><div class="qa-a">Cuando necesitas no esperar, esperar con límite o respetar el orden de llegada. Ejemplo: un servidor que, si no consigue un recurso en 2 s, responde «inténtalo más tarde» con <code>tryLock(2, TimeUnit.SECONDS)</code>.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="80"></label><span>¿Qué hace el <code>true</code> de <code>new ReentrantLock(true)</code>? ¿Con qué problema del apartado 11 tiene que ver?</span></summary><div class="qa-a">Hace el cerrojo justo: se lo da al que lleva más tiempo esperando. Evita la <b>inanición</b>.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 10. Productor-consumidor</h2>
+  <p><a href="#t10" data-go="t10">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="81"></label><span>¿En qué dos situaciones tiene que esperar alguien en el problema del productor-consumidor?</span></summary><div class="qa-a">Cola llena: espera el productor. Cola vacía: espera el consumidor.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="82"></label><span>¿Qué hace <code>put()</code> si la cola está llena? ¿Y <code>take()</code> si está vacía?</span></summary><div class="qa-a">Los dos esperan: <code>put()</code> hasta que haya sitio y <code>take()</code> hasta que haya algo.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="83"></label><span>¿Qué diferencia hay entre <code>ArrayBlockingQueue</code> y <code>LinkedBlockingQueue</code>?</span></summary><div class="qa-a"><code>ArrayBlockingQueue</code> tiene tamaño máximo; <code>LinkedBlockingQueue</code> no tiene límite y <code>put()</code> nunca espera.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="84"></label><span>En la panadería, ¿por qué a partir del cuarto pan el panadero va al ritmo del cliente?</span></summary><div class="qa-a">Porque el mostrador (capacidad 3) se ha llenado y <code>put()</code> le hace esperar a que el cliente se lleve uno.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="85"></label><span>Hay un productor y tres consumidores. ¿Cuántos avisos de <code>"FIN"</code> tiene que meter el productor? ¿Por qué?</span></summary><div class="qa-a">Tres: cada aviso lo saca un solo consumidor.</div></details>
+  <h2><span class="tag">Repaso</span> Tema 2 · 11. Interbloqueo</h2>
+  <p><a href="#t11" data-go="t11">Ver la teoría de este apartado →</a></p>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="86"></label><span>¿Qué es un interbloqueo? ¿En qué estado quedan los hilos?</span></summary><div class="qa-a">Dos o más hilos que se esperan entre sí para siempre. Con <code>synchronized</code> quedan <code>BLOCKED</code> (con <code>lock()</code>, <code>WAITING</code>).</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="87"></label><span>¿Cuáles son las cuatro condiciones que tienen que darse a la vez?</span></summary><div class="qa-a">Exclusión mutua, retener y esperar, sin expropiación y espera circular.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="88"></label><span>¿Por qué coger los cerrojos siempre en el mismo orden evita el interbloqueo?</span></summary><div class="qa-a">Porque rompe la espera circular: el que no consigue el primer cerrojo espera sin tener nada, y el otro puede terminar.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="89"></label><span>¿Puede haber interbloqueo si cada hilo solo usa un cerrojo? ¿Por qué?</span></summary><div class="qa-a">No: nadie retiene un recurso mientras espera otro.</div></details>
+  <details class="qa"><summary><label class="qa-ok" title="La sé"><input type="checkbox" data-qa="90"></label><span>¿Qué diferencia hay entre interbloqueo e inanición?</span></summary><div class="qa-a">En el interbloqueo los hilos implicados no avanzan nunca. En la inanición el programa avanza, pero un hilo concreto nunca consigue el recurso.</div></details>
 </section>
 
 <!-- =============== RUTA PASO A PASO =============== -->
@@ -1024,7 +1165,27 @@ pgrep -c firefox        <span class="c"># cuántos hay</span>
 echo $$ $PPID           <span class="c"># PID de mi shell y de su padre</span>
 ps -e | wc -l           <span class="c"># total del equipo</span></pre>
 
-  <h2><span class="tag">Test</span> Comprueba lo que sabes</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <h3>La memoria de un proceso</h3>
+  <p>Cada proceso tiene su propio <b>espacio de direcciones</b>, dividido en cuatro zonas:</p>
+  <div class="tbl"><table>
+    <tr><th>Zona</th><th>Qué guarda</th><th>En Java</th></tr>
+    <tr><td><b>Código</b> (<i>text</i>)</td><td>Las instrucciones. Solo lectura.</td><td>El bytecode de los <code>.class</code></td></tr>
+    <tr><td><b>Datos</b></td><td>Variables globales y estáticas</td><td>Los atributos <code>static</code></td></tr>
+    <tr><td><b>Heap</b> (montículo)</td><td>Memoria pedida durante la ejecución</td><td>Todo lo creado con <code>new</code></td></tr>
+    <tr><td><b>Pila</b> (<i>stack</i>)</td><td>Llamadas en curso, parámetros y variables locales</td><td>Un marco por cada método que se está ejecutando</td></tr>
+  </table></div>
+  <p>El SO <b>impide</b> que un proceso toque la memoria de otro: si uno falla, no corrompe a los demás. A cambio, para comunicarse necesitan un mecanismo del SO (IPC, bloque 6).</p>
+  <h3>Ver procesos y servicios desde el sistema</h3>
+  <div class="tbl"><table>
+    <tr><th>Sistema</th><th>Procesos</th><th>Servicios</th></tr>
+    <tr><td>Windows</td><td>Administrador de tareas → <b>Detalles</b> (PID) · <code>tasklist</code> · <code>Get-Process</code></td><td><code>services.msc</code> · <code>Get-Service</code> · <code>Restart-Service Spooler</code></td></tr>
+    <tr><td>Linux</td><td><code>ps -ef</code> (con PPID) · <code>top</code> · <code>htop</code> · <code>pstree</code> (árbol)</td><td><code>systemctl status ssh</code> · <code>systemctl restart ssh</code> · <code>systemctl list-units --type=service</code></td></tr>
+    <tr><td>macOS</td><td>Monitor de Actividad · <code>ps -ef</code> · <code>top</code></td><td><code>launchctl list</code></td></tr>
+  </table></div>
+  <p>Un <b>servicio</b> (demonio en Linux) va en segundo plano sin ventana, suele <b>arrancar con el sistema</b>, sigue aunque nadie haya iniciado sesión y <b>atiende peticiones</b> (impresión, SSH, web, MySQL).</p>
+
+<h2><span class="tag">Test</span> Comprueba lo que sabes</h2>
   <div data-quiz="b1"></div>
 
   <h2><span class="tag">Código</span> Escribe tú</h2>
@@ -1142,7 +1303,35 @@ ps -e | wc -l           <span class="c"># total del equipo</span></pre>
     <li>Un terminado no revive: habría que crear otro proceso.</li>
   </ul>
 
-  <h2><span class="tag">Práctica</span> ¿Transición válida?</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <h3>Las colas del sistema operativo</h3>
+  <div class="tbl"><table>
+    <tr><th>Cola</th><th>Qué contiene</th></tr>
+    <tr><td><b>Cola de procesos</b></td><td>Todos los procesos del sistema</td></tr>
+    <tr><td><b>Cola de listos</b></td><td>Los procesos en Listo esperando CPU. El planificador elige de aquí.</td></tr>
+    <tr><td><b>Colas de dispositivo</b></td><td>Una por dispositivo (disco, red, teclado), con los procesos bloqueados esperándolo</td></tr>
+  </table></div>
+  <h3>Limitados por CPU y limitados por E/S</h3>
+  <div class="grid">
+    <div class="cell"><b>Limitado por CPU (CPU-bound)</b><span>Casi todo el tiempo calculando: comprimir vídeo, calcular primos o decimales de π. Mejora con más CPU o más núcleos.</span></div>
+    <div class="cell"><b>Limitado por E/S (I/O-bound)</b><span>Casi todo el tiempo <b>bloqueado</b> esperando disco, red o usuario: editor de texto, cliente de correo, servidor. Mejora con disco o red más rápidos.</span></div>
+  </div>
+  <p>Mezclar los dos tipos aprovecha mejor la CPU: mientras uno espera la E/S, el otro calcula (la recreativa de un núcleo: leer el mando, calcular el juego y dibujar).</p>
+  <h3>¿Y si se acaba la RAM?</h3>
+  <p>El SO usa <b>memoria virtual</b>: lleva al disco las partes de memoria poco usadas (zona de <b>intercambio</b> o <i>swap</i>; en Windows, el archivo de paginación) y las trae cuando hacen falta. Permite ejecutar más de lo que cabe, pero el disco es miles de veces más lento: si se abusa, el sistema pasa el tiempo moviendo datos. Eso es la <b>hiperpaginación</b> (<i>thrashing</i>).</p>
+  <h3>Ver el estado de un proceso</h3>
+  <p>En Linux, <code>ps -eo pid,ppid,stat,cmd</code>. La columna <code>STAT</code>:</p>
+  <div class="tbl"><table>
+    <tr><th>Letra</th><th>Estado</th></tr>
+    <tr><td><code>R</code></td><td>En ejecución o listo</td></tr>
+    <tr><td><code>S</code></td><td>Bloqueado esperando un suceso (dormido)</td></tr>
+    <tr><td><code>D</code></td><td>Bloqueado en E/S, no interrumpible</td></tr>
+    <tr><td><code>T</code></td><td>Detenido</td></tr>
+    <tr><td><code>Z</code></td><td>Zombi</td></tr>
+  </table></div>
+  <p>Un programa Java parado en <code>Scanner.nextLine()</code> está <b>bloqueado</b>; al pulsar Intro pasa a <b>listo</b>. En Java, <code>Process.isAlive()</code> dice si el hijo sigue vivo (en cualquier estado salvo terminado).</p>
+
+<h2><span class="tag">Práctica</span> ¿Transición válida?</h2>
   <p>Elige un estado de origen y uno de destino y comprueba si la transición existe.</p>
   <div class="ex">
     <div class="trans">
@@ -1197,7 +1386,46 @@ ps -e | wc -l           <span class="c"># total del equipo</span></pre>
   <h3>El cambio de contexto</h3>
   <p>Al cambiar de proceso, el SO guarda el estado del saliente en su PCB y restaura el del entrante. Es tiempo en que la CPU no hace trabajo útil: por eso un quantum demasiado pequeño es mala idea.</p>
 
-  <h2><span class="tag">Simulador</span> Dibuja el Gantt</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <h3>Qué busca el planificador</h3>
+  <p>Aprovechar la CPU, ser justo (nadie espera para siempre), responder rápido a lo interactivo y terminar muchos trabajos por unidad de tiempo. Estos objetivos chocan entre sí: cada algoritmo elige un equilibrio.</p>
+  <div class="grid">
+    <div class="cell"><b>No expropiativo</b><span>El proceso usa la CPU hasta que termina o se bloquea. Nadie se la quita.</span></div>
+    <div class="cell"><b>Expropiativo</b><span>El SO puede <b>quitarle la CPU</b> (se acaba el quantum, llega uno más prioritario). Todos los SO actuales lo son.</span></div>
+  </div>
+  <h3>Medidas para comparar algoritmos</h3>
+  <div class="tbl"><table>
+    <tr><th>Medida</th><th>Cálculo</th><th>Qué indica</th></tr>
+    <tr><td>Ráfaga de CPU</td><td>Dato del problema</td><td>CPU que necesita el proceso</td></tr>
+    <tr><td><b>Tiempo de retorno</b></td><td>fin − llegada</td><td>Lo que tarda en total</td></tr>
+    <tr><td><b>Tiempo de espera</b></td><td>retorno − ráfaga</td><td>Tiempo en la cola de listos</td></tr>
+    <tr><td><b>Tiempo de respuesta</b></td><td>primera vez en CPU − llegada</td><td>Cuánto tarda en empezar a atenderse</td></tr>
+  </table></div>
+  <h3>SRTF: el de menor tiempo restante</h3>
+  <p>Versión <b>expropiativa</b> de SJF: cuando llega uno nuevo, se compara su ráfaga con lo que le <b>queda</b> al que se ejecuta; si es más corto, lo expulsa.</p>
+  <div class="tbl"><table>
+    <tr><th>Proceso</th><th>Llegada</th><th>Ráfaga</th><th>Fin</th><th>Espera</th></tr>
+    <tr><td>P1</td><td>0</td><td>7</td><td>13</td><td>13 − 0 − 7 = 6</td></tr>
+    <tr><td>P2</td><td>2</td><td>4</td><td>6</td><td>6 − 2 − 4 = 0</td></tr>
+    <tr><td>P3</td><td>4</td><td>2</td><td>8</td><td>8 − 4 − 2 = 2</td></tr>
+  </table></div>
+  <p>En 2 llega P2 (4) y a P1 le quedan 5: P2 lo expulsa. En 4 llega P3 (2) y a P2 le quedan 2: empate, sigue P2 hasta 6. P3 de 6 a 8 y P1 de 8 a 13. Media: <b>2,67 ms</b>.</p>
+  <h3>Prioridades</h3>
+  <p>Siempre el de prioridad más alta (expropiativo o no). Con P1 8, P2 4 y P3 1 (todos en 0) y prioridad P2 &gt; P3 &gt; P1: P2 (0-4), P3 (4-5), P1 (5-13); esperas 5, 0 y 4, media <b>3 ms</b>. Riesgo: <b>inanición</b> de los de baja prioridad; se evita con <b>envejecimiento</b> (la prioridad sube mientras espera).</p>
+  <h3>Comparativa</h3>
+  <div class="tbl"><table>
+    <tr><th>Algoritmo</th><th>Expropiativo</th><th>Ventaja</th><th>Riesgo</th></tr>
+    <tr><td>FCFS</td><td>No</td><td>Sencillo</td><td><b>Efecto convoy</b>: los cortos esperan detrás de uno largo</td></tr>
+    <tr><td>SJF</td><td>No</td><td>Espera media mínima</td><td>Hay que conocer las ráfagas; inanición</td></tr>
+    <tr><td>SRTF</td><td>Sí</td><td>Aún mejor espera media</td><td>Inanición; más cambios de contexto</td></tr>
+    <tr><td>Prioridades</td><td>Según versión</td><td>Atiende lo urgente</td><td>Inanición (envejecimiento)</td></tr>
+    <tr><td>Round Robin</td><td>Sí</td><td>Equitativo e interactivo</td><td>Muchos cambios de contexto si el quantum es pequeño</td></tr>
+  </table></div>
+  <p>Round Robin: quantum <b>muy grande</b> → se parece a FCFS; <b>muy pequeño</b> → la CPU pasa más tiempo cambiando que trabajando (se usan de 1 a 100 ms). Regla de los ejercicios: si un proceso <b>llega</b> en el mismo instante en que otro agota su quantum, el que llega entra en la cola <b>antes</b> que el que sale.</p>
+  <h3>El cambio de contexto</h3>
+  <p>Al cambiar de proceso en un núcleo, el SO <b>guarda</b> en el PCB del saliente su estado (contador de programa, registros, puntero de pila) y <b>carga</b> el del entrante, que sigue justo donde lo dejó. Es tiempo sin trabajo útil, y además se pierde lo útil de la caché. Ocurre al acabar el quantum, al bloquearse, al llegar uno más prioritario o al terminar. Entre hilos del <b>mismo proceso</b> es más barato: comparten memoria.</p>
+
+<h2><span class="tag">Simulador</span> Dibuja el Gantt</h2>
   <p>Carga un ejercicio de la presentación o mete tus propios procesos. Activa <b>Modo práctica</b> para calcularlo tú primero y comprobarlo después.</p>
   <div class="sim">
     <div class="sim-ctrl">
@@ -1255,7 +1483,22 @@ System.out.println(<span class="s">"PID del hijo: "</span> + p.pid());
   </table></div>
   <p>En Windows, <code>start</code> es una orden interna de <code>cmd</code>. El <code>""</code> vacío es el título de la ventana: sin él, <code>start</code> toma la URL como título. El navegador que se abre <b>no es hijo nuestro</b>: nuestro hijo es <code>open</code>/<code>cmd</code>, que termina enseguida con código 0.</p>
 
-  <h2><span class="tag">Código</span> Ejercicio 7 · El cocinero y el pinche</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <h3>Abrir una web: ¿quién es el hijo?</h3>
+  <p>Java lanza <code>open</code> (macOS), <code>xdg-open</code> (Linux) o <code>cmd /c start "" url</code> (Windows). Ese comando es nuestro hijo: pide al SO que abra el navegador predeterminado y <b>termina enseguida con código 0</b>. El navegador sigue abierto pero <b>no es hijo nuestro</b>. Alternativa sin procesos: <code>java.awt.Desktop.getDesktop().browse(new URI(url))</code>, pero no da PID ni código de salida y no funciona sin entorno gráfico.</p>
+  <h3>Errores frecuentes</h3>
+  <div class="tbl"><table>
+    <tr><th>Error</th><th>Qué pasa</th><th>Solución</th></tr>
+    <tr><td>Comando en una sola cadena</td><td><code>IOException</code>: no encuentra el programa</td><td>Trocear</td></tr>
+    <tr><td><code>ping</code> sin límite en Linux</td><td>No termina y <code>waitFor()</code> espera siempre</td><td><code>-c 3</code> (Linux/macOS), <code>-n 3</code> (Windows)</td></tr>
+    <tr><td>No compilar la clase hija</td><td>«Could not find or load main class»</td><td><code>javac *.java</code></td></tr>
+    <tr><td>Devolver el resultado con <code>return</code></td><td>El código de salida siempre es 0</td><td><code>System.exit(n)</code></td></tr>
+    <tr><td>Lanzar procesos en un bucle sin control</td><td>El equipo se queda sin recursos</td><td>Revisar la condición y esperar a los hijos</td></tr>
+    <tr><td>Concatenar lo que escribe el usuario en <code>cmd</code>/<code>bash</code></td><td><b>Inyección de órdenes</b></td><td>Datos como argumentos separados, y validarlos</td></tr>
+  </table></div>
+  <p>Excepciones: <code>start()</code> lanza <code>IOException</code> si el programa no existe; <code>waitFor()</code> lanza <code>InterruptedException</code> si interrumpen al padre. <code>Runtime.getRuntime().exec("orden en una cadena")</code> es la forma antigua (obsoleta desde Java 18).</p>
+
+<h2><span class="tag">Código</span> Ejercicio 7 · El cocinero y el pinche</h2>
   <div data-gaps="g2"></div>
   <div data-gaps="g3"></div>
 
@@ -1372,7 +1615,36 @@ System.out.println(<span class="s">"Hijo "</span> + args[0] + <span class="s">":
 Thread.sleep(1000);</pre>
   <div class="note">Si pones <code>waitFor()</code> dentro del primer bucle, cada hijo espera al anterior y vuelves a lo secuencial. Es la misma trampa que con <code>join()</code> en los hilos del Tema 2.</div>
 
-  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <h3>Invocar la shell, con cuidado</h3>
+  <p>Para usar tuberías (<code>|</code>), comodines (<code>*</code>) u órdenes internas hace falta la shell: <code>new ProcessBuilder("cmd", "/c", "ipconfig")</code> en Windows o <code>new ProcessBuilder("bash", "-c", "ip a | grep inet")</code> en Linux/macOS.</p>
+  <div class="note"><b>Inyección de órdenes:</b> nunca construyas la orden concatenando lo que escribe el usuario. Con <code>"ping " + host</code>, alguien puede escribir <code>8.8.8.8 &amp; del *</code> y ejecutar su orden. Defensa: cada dato como argumento separado de <code>ProcessBuilder</code>, sin shell, y validar.</div>
+  <h3>Códigos de salida al terminar a la fuerza</h3>
+  <p>En Linux y macOS, un proceso terminado por una señal devuelve 128 + nº de señal: <b>143</b> con <code>destroy()</code> (SIGTERM, 15) y <b>137</b> con <code>destroyForcibly()</code> (SIGKILL, 9). Con SIGTERM, Java puede ejecutar código de cierre (<code>Runtime.getRuntime().addShutdownHook(...)</code>); con SIGKILL, no. En Windows no hay señales: los dos lo terminan directamente.</p>
+  <h3>ProcessHandle: observar cualquier proceso</h3>
+  <div class="tbl"><table>
+    <tr><th>Método</th><th>Qué devuelve</th></tr>
+    <tr><td><code>current()</code> · <code>parent()</code></td><td>Mi proceso · el padre como <code>Optional</code> (puede haber terminado)</td></tr>
+    <tr><td><code>children()</code> · <code>descendants()</code></td><td>Hijos directos · todo el árbol por debajo (como <code>Stream</code>)</td></tr>
+    <tr><td><code>allProcesses()</code></td><td>Todos los procesos visibles</td></tr>
+    <tr><td><code>info()</code></td><td><code>command()</code>, <code>arguments()</code>, <code>user()</code>, <code>startInstant()</code>, <code>totalCpuDuration()</code>: todos <code>Optional</code> (por permisos)</td></tr>
+    <tr><td><code>destroy()</code>, <code>isAlive()</code>, <code>onExit()</code></td><td>Igual que en <code>Process</code></td></tr>
+    <tr><td><code>p.toHandle()</code></td><td>Pasa de un <code>Process</code> a su <code>ProcessHandle</code></td></tr>
+  </table></div>
+  <p>Cuántos hijos tengo: <code>ProcessHandle.current().children().count()</code>.</p>
+  <h3>Mecanismos de comunicación entre procesos (IPC)</h3>
+  <div class="tbl"><table>
+    <tr><th>Mecanismo</th><th>Cómo funciona</th><th>En Java</th></tr>
+    <tr><td><b>Tuberías</b></td><td>Flujo de bytes en <b>una dirección</b>, entre procesos relacionados</td><td>Flujos de <code>Process</code>, <code>startPipeline</code></td></tr>
+    <tr><td><b>Ficheros</b></td><td>Uno escribe y otro lee; hay que saber cuándo terminó el otro</td><td><code>java.nio.file.Files</code></td></tr>
+    <tr><td><b>Sockets</b></td><td>Por red, en el mismo equipo o en equipos distintos. El universal.</td><td><code>Socket</code>, <code>ServerSocket</code> (Tema 3)</td></tr>
+    <tr><td><b>Memoria compartida</b></td><td>Zona común; la más rápida, pero hay que sincronizar</td><td><code>FileChannel.map</code></td></tr>
+    <tr><td><b>Colas de mensajes</b></td><td>Mensajes en orden; varios escriben y leen</td><td>Brokers: RabbitMQ, Kafka</td></tr>
+    <tr><td><b>Señales</b></td><td>Avisos breves del SO: terminar, interrumpir</td><td><code>destroy()</code>, ganchos de cierre</td></tr>
+  </table></div>
+  <p>Para recordarlo: la <b>memoria compartida</b> es la nevera del piso compartido (rápida, pero hay que ponerse de acuerdo); la <b>tubería</b> es un tubo de pelotas (salen en el mismo orden, en un solo sentido). Para dos ordenadores distintos: <b>sockets</b>.</p>
+
+<h2><span class="tag">Código</span> Rellena los huecos</h2>
   <div data-gaps="g6"></div>
   <div data-gaps="g4"></div>
   <div data-gaps="g5"></div>
@@ -1448,7 +1720,36 @@ Thread.sleep(1000);</pre>
 <pre class="code"><b>int</b> nucleos = Runtime.getRuntime().availableProcessors(); <span class="c">// cuántos núcleos ve la JVM</span></pre>
   <div class="note ok"><b>Regla del ejercicio 1:</b> compartir datos pide <b>hilo</b>; aislar (que un fallo no tumbe al resto) pide <b>proceso</b>.</div>
 
-  <h2><span class="tag">Test</span> ¿Proceso nuevo o hilo? ¿CPU o IO?</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <h3>Qué comparte cada hilo y qué no</h3>
+  <div class="tbl"><table>
+    <tr><th>Compartido por todos los hilos</th><th>Propio de cada hilo</th></tr>
+    <tr><td>El <b>heap</b> (objetos creados con <code>new</code>)</td><td>Su <b>pila</b>: variables locales y parámetros</td></tr>
+    <tr><td>Los campos <code>static</code></td><td>Su <b>contador de programa</b></td></tr>
+    <tr><td>Ficheros abiertos y conexiones</td><td>Su nombre, prioridad y estado</td></tr>
+  </table></div>
+  <p><code>int x = 5;</code> dentro de la tarea vive en la pila: ningún otro hilo lo ve. <code>contador++</code> sobre un <code>static int</code> es compartido: condición de carrera. Un fallo en un hilo puede tumbar todo el proceso (comparten memoria); un hijo que falla no tumba al padre (memoria aislada).</p>
+  <h3>Para qué queremos hilos</h3>
+  <ol>
+    <li><b>Que el programa no se congele:</b> la descarga en otro hilo y la interfaz sigue viva. En Android es obligatorio («La aplicación no responde»).</li>
+    <li><b>Atender a muchos a la vez:</b> un servidor con un hilo por cliente (Tema 3).</li>
+    <li><b>Usar todos los núcleos:</b> partir un cálculo grande en trozos.</li>
+  </ol>
+  <p>Las <code>Promise</code> de JavaScript, las corrutinas de Kotlin o <code>async/await</code> funcionan por debajo sobre hilos.</p>
+  <h3>¿Cuántos hilos?</h3>
+  <p><b>CPU-bound:</b> más o menos tantos como núcleos (<code>Runtime.getRuntime().availableProcessors()</code>); con 100 hilos en 8 núcleos no ganas nada y pierdes en cambios de contexto. <b>IO-bound:</b> muchos más que núcleos, porque el que espera no gasta CPU. Redimensionar 1000 fotos del disco es CPU-bound; descargarlas de Internet, IO-bound.</p>
+  <h3>¿Proceso o hilo?</h3>
+  <div class="tbl"><table>
+    <tr><th>Caso</th><th>Mejor</th><th>Por qué</th></tr>
+    <tr><td>Revisar la ortografía mientras escribes</td><td>Hilo</td><td>Lee el mismo documento</td></tr>
+    <tr><td>Chrome aísla cada pestaña</td><td>Proceso</td><td>Si una falla o es maliciosa, no afecta a las otras</td></tr>
+    <tr><td>Servidor con 200 clientes y el mismo catálogo en memoria</td><td>Hilo</td><td>Comparten el catálogo y casi todo es esperar a la red</td></tr>
+    <tr><td>El IDE compila con Gradle</td><td>Proceso</td><td>Es otro programa</td></tr>
+    <tr><td>Física de 500 objetos de un juego</td><td>Hilo</td><td>Datos en memoria, cálculo repartido entre núcleos</td></tr>
+  </table></div>
+  <div class="note ok"><b>Regla:</b> si necesitas <b>compartir memoria</b>, hilos. Si necesitas <b>aislamiento</b> o ejecutar <b>otro programa</b>, procesos.</div>
+
+<h2><span class="tag">Test</span> ¿Proceso nuevo o hilo? ¿CPU o IO?</h2>
   <div data-quiz="t1"></div>
 </section>
 
@@ -1520,7 +1821,18 @@ t.start();  <span class="c">// SÍ crea un hilo nuevo     → "Me ejecuta: Worke
 <b>for</b> (Thread t : hilos) t.join();   <span class="c">// esperar a todos, después</span></pre>
   <div class="note"><b>Trampa:</b> si haces <code>join()</code> dentro del primer bucle, cada hilo espera al anterior y vuelves a lo secuencial. Y dentro de la lambda no puedes usar <code>i</code> (cambia en cada vuelta): por eso se copia en <code>n</code>.</div>
 
-  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <ul>
+    <li><b>Indeterminismo:</b> si ejecutas varias veces un programa con hilos, el orden en que escriben cambia. Lo decide el planificador del SO, no tú, y es normal.</li>
+    <li><code>new Thread(...)</code> solo crea el objeto: el hilo <b>no empieza</b> hasta <code>start()</code>.</li>
+    <li><code>start()</code> se puede llamar <b>una sola vez</b>: la segunda lanza <code>IllegalThreadStateException</code>. Para repetir, crea otro <code>Thread</code> con el mismo <code>Runnable</code>.</li>
+    <li>Mejor <code>Runnable</code> o lambda que heredar de <code>Thread</code>: Java solo deja heredar de una clase, y así separas la tarea del hilo que la ejecuta.</li>
+    <li><code>t.run()</code> en un bucle de 10 vueltas crea <b>cero</b> hilos: todo se ejecuta en el <code>main</code>.</li>
+    <li>La lambda no puede usar <code>i</code> del bucle porque cambia (tiene que ser efectivamente <code>final</code>): se copia antes, <code>int n = i;</code>.</li>
+    <li>Tres hilos que duermen 1 s: con <code>start(); join();</code> en el mismo bucle tarda <b>3 s</b> (uno detrás de otro); con dos bucles, <b>1 s</b>.</li>
+  </ul>
+
+<h2><span class="tag">Código</span> Rellena los huecos</h2>
   <div data-gaps="tg1"></div>
 
   <h2><span class="tag">Código</span> Ejercicio 2 · La cocina con tres cocineros</h2>
@@ -1591,7 +1903,16 @@ t.join();
 System.out.println(<span class="s">"4: "</span> + t.getState());  <span class="c">// TERMINATED</span></pre>
   <p><code>getState()</code> es una foto: cuando la lees, el hilo ya puede haber cambiado. Úsalo para aprender y depurar, no para decidir qué hace el programa.</p>
 
-  <h2><span class="tag">Práctica</span> Ejercicio 3 · Predice los estados</h2>
+  <h2><span class="tag">Apuntes</span> Lo que también entra de este apartado</h2>
+  <ul>
+    <li><b>No existe <code>RUNNING</code>:</b> Listo y En ejecución del Tema 1 son los dos <code>RUNNABLE</code>, porque quién usa la CPU lo decide el SO, no la JVM.</li>
+    <li>Un hilo parado en <code>scanner.nextLine()</code> o leyendo de un socket sale <b>RUNNABLE</b>, no BLOCKED: para la JVM está ejecutando código nativo. <b>BLOCKED significa solo esperar un cerrojo</b>.</li>
+    <li><code>Thread.sleep(1000)</code> → <code>TIMED_WAITING</code>, y no usa CPU.</li>
+    <li>Si <code>main</code> llama a <code>t.join()</code>, quien pasa a <code>WAITING</code> es <code>main</code>, no <code>t</code>. Con <code>t.join(ms)</code>, <code>TIMED_WAITING</code>.</li>
+    <li><code>stop()</code>, <code>suspend()</code> y <code>resume()</code> se eliminaron: paraban el hilo en cualquier punto y dejaban objetos a medias. Desde JDK 20, <code>stop()</code> lanza <code>UnsupportedOperationException</code>. Se usa <code>interrupt()</code>.</li>
+  </ul>
+
+<h2><span class="tag">Práctica</span> Ejercicio 3 · Predice los estados</h2>
 <pre class="code">Thread lento = <b>new</b> Thread(() -&gt; {
     <b>try</b> { Thread.sleep(2000); } <b>catch</b> (InterruptedException e) { }
 });
@@ -1662,7 +1983,18 @@ Thread.sleep(1000);
 System.out.println(<span class="s">"Fin del main"</span>);  <span class="c">// y el programa acaba</span></pre>
   <p>La JVM termina cuando acaban todos los hilos <b>normales</b>; a los demonios los corta sin esperar. Sirven para tareas de fondo: autoguardado, limpieza, el recolector de basura. Sin <code>setDaemon(true)</code>, este programa no terminaría nunca.</p>
 
-  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <h2><span class="tag">Apuntes</span> Preguntas trampa de este apartado</h2>
+  <ul>
+    <li><code>otroHilo.sleep(1000)</code> compila, pero duerme al hilo <b>actual</b>: <code>sleep</code> es estático.</li>
+    <li>Después de <code>t.join(2000)</code> no sabes si terminó o se acabó el tiempo: compruébalo con <code>t.isAlive()</code>.</li>
+    <li>En Java <b>no se puede matar un hilo desde fuera</b>: se le pide con <code>interrupt()</code> y él colabora.</li>
+    <li>Cuando salta <code>InterruptedException</code>, la <b>marca de interrupción se borra</b>. Por eso un <code>catch (InterruptedException e) { }</code> vacío dentro de un bucle hace que el hilo <b>no pare nunca</b>: hay que salir (<code>return</code>) o volver a marcar con <code>Thread.currentThread().interrupt()</code>.</li>
+    <li>Un demonio se corta sin avisar: <b>no debe hacer nada que tenga que quedar terminado</b>, como escribir el final de un fichero. Para eso, hilo normal y <code>join()</code>.</li>
+    <li>Un hilo creado desde un demonio también es demonio. <code>setDaemon(true)</code> después de <code>start()</code> lanza <code>IllegalThreadStateException</code>.</li>
+    <li>Dentro de una lambda no se puede poner <code>throws</code>: por eso se usa <code>try-catch</code> para <code>sleep</code>.</li>
+  </ul>
+
+<h2><span class="tag">Código</span> Rellena los huecos</h2>
   <div data-gaps="tg2"></div>
 
   <h2><span class="tag">Código</span> Ejercicio 4 · Un cronómetro que se para con Enter</h2>
@@ -5440,6 +5772,13 @@ x0:[
  {q:"¿Cuál de estos NO entra en la prueba?",o:["Productor-consumidor","Interbloqueo","Hilos virtuales","ReentrantLock"],a:2,e:"El apartado 5 del Tema 2 (hilos virtuales) no entra."}]
 });
 
+BLOCKS.splice(1,0,{id:"x1",name:"Preguntas de repaso del profe",tema:"x"});
+(function(){
+  S.qa=S.qa||{};const boxes=[...document.querySelectorAll("input[data-qa]")],st=document.getElementById("qaS");
+  const upd=()=>{st.textContent=boxes.filter(b=>S.qa[b.dataset.qa]).length+"/"+boxes.length+" preguntas marcadas como sabidas";};
+  boxes.forEach(b=>{b.checked=!!S.qa[b.dataset.qa];b.addEventListener("click",e=>e.stopPropagation());b.onchange=()=>{S.qa[b.dataset.qa]=b.checked;save();upd();};});
+  upd();
+})();
 /* enlaces internos data-go fuera del calendario */
 document.querySelectorAll('main a[data-go]').forEach(a=>{if(!a.closest("#rcal"))a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.go,true);});});
 

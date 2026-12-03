@@ -8,7 +8,7 @@ https://pmaliagil1.github.io/psp-tema1-multiprocesos/
 
 ## Prueba del 9 de diciembre (Temas 1 y 2)
 
-El bloque **Resumen para la prueba** reúne lo que entra según el repaso del profesor: teoría resumida de los dos temas, los 12 tipos de ejercicio práctico con su esqueleto y un simulacro de 16 preguntas. Avisa de lo que no entra (hilos virtuales; semáforos y pools no salen en sus apuntes) e incluye un plan día a día hasta la prueba.
+El bloque **Resumen para la prueba** reúne lo que entra según el repaso del profesor: teoría resumida de los dos temas, los 12 tipos de ejercicio práctico con su esqueleto y un simulacro de 16 preguntas. Avisa de lo que no entra (hilos virtuales; semáforos y pools no salen en sus apuntes) e incluye un plan día a día hasta la prueba. El bloque **Preguntas de repaso del profe** recoge las 91 preguntas del final de cada apartado de sus apuntes, con respuesta corta y casilla de «la sé».
 
 ## Ruta paso a paso (empieza aquí)
 
