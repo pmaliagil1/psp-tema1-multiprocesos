@@ -239,6 +239,7 @@ pre.code.out{background:var(--sunk);color:var(--fg);font-size:13px}
 #rcal a{color:var(--fg);text-decoration-color:var(--line);text-underline-offset:3px}
 #rcal a:hover{color:var(--accent)}
 @media (max-width:820px){.pars{grid-template-columns:minmax(0,1fr)}}
+main p a,main .note a,main li a{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 </style>
@@ -265,10 +266,126 @@ pre.code.out{background:var(--sunk);color:var(--fg);font-size:13px}
     <div class="meter-row" style="margin-top:6px"><span id="stats">0 aciertos</span></div>
   </div>
   <nav id="nav"></nav>
-  <div class="legend">Si te cuesta la asignatura, empieza por la <b>Ruta paso a paso</b>: 11 niveles de menos a más. Después, Tema 1 y Tema 2 por bloques. Cada bloque tiene teoría, un test que se corrige al marcar y ejercicios de código. Tu progreso se guarda en este navegador.</div>
+  <div class="legend"><b>Prueba del 9 de diciembre:</b> empieza por el <b>Resumen para la prueba</b>. Si te cuesta la asignatura, sigue con la <b>Ruta paso a paso</b>: 11 niveles de menos a más. Después, Tema 1 y Tema 2 por bloques. Cada bloque tiene teoría, un test que se corrige al marcar y ejercicios de código. Tu progreso se guarda en este navegador.</div>
 </aside>
 
 <main id="main">
+
+<!-- =============== REPASO PARA LA PRUEBA (9 DIC) =============== -->
+<section data-block="x0" hidden>
+  <div class="eyebrow">Prueba de los Temas 1 y 2 · Miércoles 9 de diciembre</div>
+  <h1>Resumen para aprobar</h1>
+  <p class="lead">Todo lo que entra en la prueba en una página: la teoría resumida de los dos temas, los doce tipos de ejercicio práctico con su esqueleto y un test final. Está hecho a partir del <a href="https://joselejimenez.github.io/PSP/repaso/" target="_blank" rel="noopener">repaso de tu profesor</a>.</p>
+
+  <h2><span class="tag">Qué entra</span> Lo que dice el profesor</h2>
+  <div class="grid">
+    <div class="cell"><b>Tema 1 completo</b><span>Conceptos, estados, planificación de la CPU y procesos en Java con <code>ProcessBuilder</code>.</span></div>
+    <div class="cell"><b>Tema 2: apartados 1–4 y 6–11</b><span>Hilos, condición de carrera, <code>synchronized</code>, atómicas, <code>Lock</code>, productor-consumidor e interbloqueo.</span></div>
+    <div class="cell dark"><b>No entra</b><span>Hilos virtuales (apartado 5). Tampoco salen en sus apuntes semáforos ni pools (<code>Semaphore</code>, <code>ExecutorService</code>) ni <code>wait()</code>/<code>notify()</code> a mano.</span></div>
+  </div>
+  <div class="note"><b>Importante:</b> la parte práctica de la prueba cuenta como la <b>práctica evaluable del Tema 2</b>. Lo que más nota da es escribir hilos sin mirar: sobre todo los tipos 3 a 6 del Tema 2.</div>
+
+  <h2><span class="tag">Teoría</span> Tema 1 · Procesos</h2>
+  <div class="tbl"><table>
+    <tr><th>Concepto</th><th>En una frase</th></tr>
+    <tr><td>Programa</td><td>Fichero con instrucciones en disco. No hace nada hasta que se ejecuta.</td></tr>
+    <tr><td>Proceso</td><td>Programa <b>en ejecución</b>: PID, memoria propia y estado. Un programa puede dar varios procesos. El SO guarda sus datos en el <b>PCB</b>.</td></tr>
+    <tr><td>Servicio</td><td>Proceso en segundo plano, sin interfaz, que espera peticiones (servidor web, <code>sshd</code>).</td></tr>
+    <tr><td>Hilo</td><td>Línea de ejecución <b>dentro</b> de un proceso. Los hilos comparten la memoria del proceso.</td></tr>
+    <tr><td>Concurrente / paralela / distribuida</td><td>Se turnan (vale con 1 núcleo) / a la vez de verdad en varios núcleos / repartida entre varios ordenadores por red.</td></tr>
+    <tr><td>Padre e hijo</td><td>Cada uno tiene su memoria. Solo se comunican por entrada/salida estándar, ficheros o el <b>código de salida</b> (0 = bien).</td></tr>
+    <tr><td>Zombi / huérfano</td><td>Ya terminó pero el padre no recogió su código / su padre murió y lo adopta el proceso 1.</td></tr>
+  </table></div>
+  <h3>Estados y planificación</h3>
+  <div class="grid">
+    <div class="cell"><b>Estados</b><span>Nuevo → <b>Listo</b> → <b>Ejecución</b> → Terminado. Si espera E/S: Ejecución → <b>Bloqueado</b> → <b>Listo</b> (nunca vuelve directo a ejecución). Fin de quantum: Ejecución → Listo.</span></div>
+    <div class="cell"><b>Algoritmos</b><span><b>FCFS</b>: por orden de llegada. <b>SJF</b>: el más corto primero (mínima espera media). <b>Round Robin</b>: turnos de un quantum, expropiativo.</span></div>
+    <div class="cell"><b>Fórmulas</b><span>Retorno = fin − llegada.<br>Espera = retorno − ráfaga.<br>Media = suma ÷ nº de procesos.</span></div>
+  </div>
+  <h3>Java de procesos que hay que saber</h3>
+  <div class="tbl"><table>
+    <tr><th>Para…</th><th>Se usa</th></tr>
+    <tr><td>Preparar el comando, <b>troceado</b></td><td><code>new ProcessBuilder("ping", "-c", "3", "localhost")</code></td></tr>
+    <tr><td>Arrancar · ver su salida en mi consola</td><td><code>Process p = pb.start();</code> · <code>pb.inheritIO()</code></td></tr>
+    <tr><td>Leer su salida · sus errores</td><td><code>p.inputReader()</code> · <code>p.errorReader()</code></td></tr>
+    <tr><td>Mandarle datos</td><td><code>p.outputWriter()</code> y <b>cerrarlo</b> al terminar</td></tr>
+    <tr><td>Ficheros como entrada/salida</td><td><code>pb.redirectInput(new File(...))</code>, <code>pb.redirectOutput(...)</code></td></tr>
+    <tr><td>Esperar</td><td><code>p.waitFor()</code> → código de salida · <code>p.waitFor(3, TimeUnit.SECONDS)</code> → <code>boolean</code></td></tr>
+    <tr><td>Terminarlo</td><td><code>p.destroy()</code> y, si no basta, <code>p.destroyForcibly()</code></td></tr>
+    <tr><td>Vivo, PID, código</td><td><code>p.isAlive()</code>, <code>p.pid()</code>, <code>p.exitValue()</code></td></tr>
+    <tr><td>Mi PID y el de mi padre</td><td><code>ProcessHandle.current().pid()</code>, <code>.parent()</code></td></tr>
+    <tr><td>Sistema operativo</td><td><code>System.getProperty("os.name")</code></td></tr>
+    <tr><td>Lanzar otra clase Java mía</td><td><code>"java", "-cp", System.getProperty("java.class.path"), "Clase", "arg"</code></td></tr>
+  </table></div>
+  <div class="note"><b>Los tres fallos típicos del Tema 1:</b> el comando en una sola cadena · <code>waitFor()</code> antes de leer la salida (si el hijo escribe mucho, se bloquean los dos) · esperar a cada hijo nada más lanzarlo (así no trabajan a la vez).</div>
+
+  <h2><span class="tag">Teoría</span> Tema 2 · Hilos</h2>
+  <div class="tbl"><table>
+    <tr><th>Concepto</th><th>En una frase</th></tr>
+    <tr><td>Hilo</td><td>Comparte con los demás hilos del proceso los objetos y los <code>static</code>; tiene su propia <b>pila</b> (variables locales).</td></tr>
+    <tr><td>Estados</td><td><code>NEW</code> → <code>RUNNABLE</code> → <code>BLOCKED</code> (espera un cerrojo) / <code>WAITING</code> (<code>join</code>, <code>lock()</code>) / <code>TIMED_WAITING</code> (<code>sleep</code>) → <code>TERMINATED</code>.</td></tr>
+    <tr><td><code>start()</code> frente a <code>run()</code></td><td><code>start()</code> crea un hilo nuevo; <code>run()</code> ejecuta el código en el hilo actual, sin concurrencia.</td></tr>
+    <tr><td>Demonio</td><td>Hilo de apoyo: la JVM acaba aunque siga vivo. <code>setDaemon(true)</code> antes de <code>start()</code>.</td></tr>
+    <tr><td>Condición de carrera</td><td>Varios hilos + un dato compartido + al menos uno escribe → el resultado depende del orden. <code>cuenta++</code> = leer, sumar, escribir.</td></tr>
+    <tr><td>Sección crítica · exclusión mutua</td><td>El código que toca el dato compartido · que solo lo ejecute un hilo a la vez, con <b>un único cerrojo</b> para todos.</td></tr>
+    <tr><td>Comprobar y actuar</td><td><code>if (saldo &gt;= x) saldo -= x;</code> el <code>if</code> y la resta van <b>juntos</b> dentro del cerrojo.</td></tr>
+    <tr><td>Atómica</td><td>Operación indivisible y sin cerrojos (<code>AtomicInteger</code>). Solo vale para <b>una</b> variable y <b>una</b> operación.</td></tr>
+    <tr><td>Productor-consumidor</td><td>Cola compartida de tamaño limitado: el productor espera si está llena; el consumidor, si está vacía.</td></tr>
+    <tr><td>Aviso de fin</td><td>Un <code>"FIN"</code> <b>por consumidor</b>, que pone el <code>main</code> después del <code>join()</code> de todos los productores.</td></tr>
+    <tr><td>Interbloqueo</td><td>Hilos que se esperan en círculo para siempre. Condiciones: exclusión mutua, retener y esperar, sin expropiación, espera circular. Se evita cogiendo los cerrojos <b>siempre en el mismo orden</b> (o con <code>tryLock</code> y soltar).</td></tr>
+    <tr><td>Inanición</td><td>El programa avanza pero un hilo nunca consigue el recurso. Se evita con <code>new ReentrantLock(true)</code> (orden de llegada).</td></tr>
+  </table></div>
+  <h3>Java de hilos que hay que saber</h3>
+  <div class="tbl"><table>
+    <tr><th>Para…</th><th>Se usa</th></tr>
+    <tr><td>Crear y arrancar</td><td><code>Thread h = new Thread(() -&gt; { ... }, "nombre"); h.start();</code></td></tr>
+    <tr><td>Esperar · con límite</td><td><code>h.join()</code> · <code>h.join(2000)</code> y luego <code>h.isAlive()</code></td></tr>
+    <tr><td>Dormir · pedir que pare</td><td><code>Thread.sleep(ms)</code> · <code>h.interrupt()</code> (salta <code>InterruptedException</code>)</td></tr>
+    <tr><td>Quién soy · estado</td><td><code>Thread.currentThread().getName()</code> · <code>h.getState()</code></td></tr>
+    <tr><td>Sección crítica</td><td><code>synchronized (cerrojo) { ... }</code> o método <code>synchronized</code> (cerrojo <code>this</code>; si es <code>static</code>, la clase)</td></tr>
+    <tr><td>Contador seguro</td><td><code>AtomicInteger</code>: <code>incrementAndGet()</code>, <code>addAndGet(n)</code>, <code>get()</code></td></tr>
+    <tr><td>Cerrojo a mano</td><td><code>ReentrantLock</code>: <code>lock();</code> <code>try { ... } finally { unlock(); }</code></td></tr>
+    <tr><td>No esperar · esperar un tiempo</td><td><code>tryLock()</code> · <code>tryLock(1, TimeUnit.SECONDS)</code> → <code>boolean</code></td></tr>
+    <tr><td>Cola entre hilos</td><td><code>new ArrayBlockingQueue&lt;&gt;(n)</code>: <code>put()</code> y <code>take()</code> esperan solos</td></tr>
+  </table></div>
+  <div class="note"><b>Los fallos típicos del Tema 2:</b> <code>run()</code> en vez de <code>start()</code> · imprimir sin <code>join()</code> · un cerrojo por hilo · proteger la resta pero no el <code>if</code> · <code>unlock()</code> fuera del <code>finally</code> · un solo <code>"FIN"</code> con varios consumidores · coger dos cerrojos en distinto orden.</div>
+
+  <h2><span class="tag">Práctica</span> Tema 1 · Los 6 tipos de ejercicio</h2>
+  <h3>1 · Lanzar un comando que funcione en Windows y Linux</h3>
+  <pre class="code" data-src="xp1"></pre>
+  <h3>2 · Leer la salida del hijo y usarla</h3>
+  <pre class="code" data-src="xp2"></pre>
+  <h3>3 · Padre e hijo Java (argumentos, resultado y código de salida)</h3>
+  <pre class="code" data-src="xp3"></pre>
+  <h3>4 · Varios hijos a la vez</h3>
+  <pre class="code" data-src="xp4"></pre>
+  <h3>5 · Esperar con límite y terminar</h3>
+  <pre class="code" data-src="xp5"></pre>
+  <h3>6 · Mandar datos al hijo y redirecciones</h3>
+  <pre class="code" data-src="xp6"></pre>
+  <p>Para practicarlos aquí: <a href="#b5" data-go="b5">Procesos en Java</a>, <a href="#b6" data-go="b6">Comunicar y controlar</a> y los niveles 1 a 6 de la ruta.</p>
+
+  <h2><span class="tag">Práctica</span> Tema 2 · Los 6 tipos de ejercicio</h2>
+  <h3>1 · Lanzar varios hilos con nombre y esperarlos</h3>
+  <pre class="code" data-src="xh1"></pre>
+  <h3>2 · Predecir la salida</h3>
+  <pre class="code" data-src="xh2"></pre>
+  <h3>3 · Arreglar una condición de carrera (dos formas)</h3>
+  <pre class="code" data-src="xh3"></pre>
+  <h3>4 · Lock y tryLock</h3>
+  <pre class="code" data-src="xh4"></pre>
+  <h3>5 · Productor-consumidor con aviso de fin</h3>
+  <pre class="code" data-src="xh5"></pre>
+  <h3>6 · Detectar y arreglar un interbloqueo</h3>
+  <pre class="code" data-src="xh6"></pre>
+  <p>Para practicarlos aquí: <a href="#t7" data-go="t7">Condición de carrera</a>, <a href="#t8" data-go="t8">Atómicas</a>, <a href="#t9" data-go="t9">Lock y tryLock</a>, <a href="#t10" data-go="t10">Productor-consumidor</a> e <a href="#t11" data-go="t11">Interbloqueo</a>. Cada bloque tiene un ejercicio para escribir desde cero.</p>
+
+  <h2><span class="tag">En tu PC</span> Lo que tienes que hacer antes del miércoles</h2>
+  <div class="note ok">Haz en tu ordenador, sin mirar la solución, los ejercicios <b>R1 a R5</b> del <a href="https://joselejimenez.github.io/PSP/repaso/" target="_blank" rel="noopener">repaso del profesor</a> y los <a href="https://joselejimenez.github.io/PSP/repaso/ejercicios-fundamentales/" target="_blank" rel="noopener">ejercicios fundamentales</a>. Luego, el <a href="https://joselejimenez.github.io/PSP/temas/tema-2/boletin-2/" target="_blank" rel="noopener">boletín 2 del Tema 2</a> (bloques A, B y C). Compila y ejecuta cada uno: la web comprueba piezas, pero solo Java te dice si funciona.</div>
+
+  <h2><span class="tag">Test</span> Simulacro de teoría (Temas 1 y 2)</h2>
+  <div data-quiz="x0"></div>
+</section>
 
 <!-- =============== RUTA PASO A PASO =============== -->
 <section data-block="r0" hidden>
@@ -290,8 +407,8 @@ pre.code.out{background:var(--sunk);color:var(--fg);font-size:13px}
   <h2><span class="tag">Mapa</span> Tus niveles</h2>
   <div id="rmap" class="rmap"></div>
 
-  <h2><span class="tag">Plan</span> Calendario hasta la prueba del 2 de diciembre</h2>
-  <p>Está ajustado a la planificación de tu profesor: <b>sincronización el 4 de noviembre</b> y <b>productor-consumidor y semáforos el 11</b>. Así llegas a cada clase habiendo practicado lo anterior. Calcula entre 45 y 60 minutos por nivel, por la mañana antes de clase.</p>
+  <h2><span class="tag">Plan</span> Calendario hasta la prueba del 9 de diciembre</h2>
+  <p>La prueba es el <b>miércoles 9 de diciembre</b> y entran el Tema 1 completo y el Tema 2 menos los hilos virtuales. Este plan va de hoy al día de la prueba; cada día, por la mañana, antes de clase. La parte práctica cuenta como práctica evaluable del Tema 2, así que los días de hilos son los más importantes.</p>
   <div class="tbl"><table id="rcal"></table></div>
 
   <h2><span class="tag">Tu PC</span> Antes de empezar</h2>
@@ -701,6 +818,7 @@ Contador: 135474 (debería ser 200000)</pre>
   <div class="eyebrow">Ruta · Nivel 10 · Clase del 11 de noviembre</div>
   <h1>Productor y consumidor</h1>
   <p class="lead">Objetivo: que dos hilos se <b>coordinen</b>. Un horno pone panes en un mostrador con 3 huecos y un cliente los coge. Si el mostrador está lleno, el horno espera. Si está vacío, espera el cliente.</p>
+  <div class="note"><b>Para la prueba:</b> el profesor resuelve el productor-consumidor con <code>BlockingQueue</code> (<code>put</code>/<code>take</code>) y un <code>"FIN"</code> por consumidor; <code>wait()</code>/<code>notifyAll()</code> a mano no aparece en sus apuntes. Prioriza la parte de <code>BlockingQueue</code> y el bloque <a href="#t10" data-go="t10">Productor-consumidor</a>.</div>
 
   <h2><span class="tag">Java</span> Lo que necesitas</h2>
   <div class="tbl"><table>
@@ -746,6 +864,7 @@ Panadería cerrada</pre>
 <section data-block="r11" hidden>
   <div class="eyebrow">Ruta · Nivel 11</div>
   <h1>Semáforos, pools e interbloqueo</h1>
+  <div class="note"><b>Para la prueba del 9 de diciembre:</b> semáforos y pools no aparecen en los apuntes del profesor. Lo que sí entra de aquí es el <b>interbloqueo</b>; repásalo también en el bloque <a href="#t11" data-go="t11">Interbloqueo</a> del Tema 2.</div>
   <p class="lead">Objetivo: limitar cuántos hilos usan algo a la vez (un parking con 3 plazas), reutilizar hilos con un pool y reconocer cuándo dos hilos se bloquean para siempre.</p>
 
   <h2><span class="tag">Java</span> Lo que necesitas</h2>
@@ -816,6 +935,8 @@ Todas las tareas hechas</pre>
     <tr><td>9 · Calcular π con dardos</td><td>Niveles 5 y 3 a la vez: lanzar todos, leer a todos</td></tr>
     <tr><td>10 · El vigilante</td><td>Nivel 6</td></tr>
   </table></div>
+
+  <div class="note ok">Para la prueba del 9 de diciembre tienes la teoría y los 12 tipos de ejercicio resumidos en <a href="#x0" data-go="x0">Resumen para la prueba</a>. Los ejercicios del Tema 2 están en los bloques TID 7 a 11.</div>
 
   <h2><span class="tag">Sin mirar</span> Marca lo que ya sabes escribir de memoria</h2>
   <p>Escríbelo en papel o en un fichero vacío y compílalo. Si necesitas mirar, no lo marques todavía.</p>
@@ -1555,6 +1676,7 @@ System.out.println(<span class="s">"Fin del main"</span>);  <span class="c">// y
 <section data-block="t5" hidden>
   <div class="eyebrow">Tema 2 · Bloque 5 · Hilos virtuales (Java 21)</div>
   <h1>Millones de hilos esperando a la vez</h1>
+  <div class="note"><b>No entra en la prueba del 9 de diciembre.</b> El profesor ha dejado fuera el apartado 5 (hilos virtuales). Puedes saltarte este bloque.</div>
   <p class="lead">Hilos ligeros que gestiona la JVM. No hacen el cálculo más rápido: hacen la <b>espera</b> más barata.</p>
 
   <h2><span class="tag">Teoría</span> De plataforma frente a virtual</h2>
@@ -1693,6 +1815,251 @@ System.out.println(<span class="s">"Esperado 400000, obtenido "</span> + cuenta)
 
   <h2><span class="tag">Test</span> Repaso de la sesión</h2>
   <div data-quiz="t6"></div>
+</section>
+
+
+<!-- =============== TEMA 2 · BLOQUE 7 (apartados 6 y 7) =============== -->
+<section data-block="t7" hidden>
+  <div class="eyebrow">Tema 2 · Apartados 6 y 7 · Condición de carrera y synchronized</div>
+  <h1>Dos hilos, un dato y un solo cerrojo</h1>
+  <p class="lead">Mientras cada hilo trabaja con sus datos, todo va bien. En cuanto dos escriben en el mismo dato sin ponerse de acuerdo, el resultado sale mal y <b>sin ningún error</b>.</p>
+
+  <h2><span class="tag">Teoría</span> Por qué <code>cuenta++</code> pierde sumas</h2>
+  <p><code>cuenta++</code> parece una instrucción, pero son tres pasos: <b>leer</b>, <b>sumar</b> y <b>escribir</b>. El planificador puede cambiar de hilo entre cualquiera de ellos:</p>
+  <div class="tbl"><table>
+    <tr><th>t</th><th>Hilo A</th><th>Hilo B</th><th><code>cuenta</code></th></tr>
+    <tr><td>1</td><td>lee 5</td><td></td><td>5</td></tr>
+    <tr><td>2</td><td></td><td>lee 5</td><td>5</td></tr>
+    <tr><td>3</td><td>suma → 6, escribe 6</td><td></td><td>6</td></tr>
+    <tr><td>4</td><td></td><td>suma → 6, escribe 6</td><td><b>6, no 7</b></td></tr>
+  </table></div>
+  <p>Con 4 hilos sumando 100 000 veces cada uno salen números como 338 007 o 383 246, distintos en cada ejecución. Pasa también con un solo núcleo: basta con que cambie de hilo a mitad.</p>
+  <div class="grid">
+    <div class="cell"><b>Recurso compartido</b><span>El dato que usan varios hilos: un <code>static</code>, un objeto, un fichero.</span></div>
+    <div class="cell"><b>Condición de carrera</b><span>El resultado depende de cómo se intercalen los hilos. Hacen falta tres cosas: varios hilos, un dato compartido y que alguno <b>escriba</b>.</span></div>
+    <div class="cell"><b>Sección crítica</b><span>El trozo de código que usa el recurso compartido.</span></div>
+    <div class="cell"><b>Exclusión mutua</b><span>La solución: solo un hilo a la vez dentro de la sección crítica.</span></div>
+  </div>
+  <h3>Comprobar y actuar: el patrón más peligroso</h3>
+  <p>Ana y Luis sacan 80 € de una cuenta con 100 €. Los dos pasan el <code>if</code> cuando el saldo aún es 100, así que los dos restan: saldo final <b>−60</b>. Lo mismo pasa al vender la última entrada o reservar el mismo asiento. La sección crítica va <b>desde el <code>if</code> hasta la resta</b>: proteger solo la resta no arregla nada.</p>
+  <div class="note">Las colecciones normales tampoco son seguras: cuatro hilos haciendo <code>lista.add()</code> en un <code>ArrayList</code> pierden elementos o lanzan <code>ArrayIndexOutOfBoundsException</code>.</div>
+
+  <h2><span class="tag">Teoría</span> synchronized: el único cuchillo de la cocina</h2>
+  <pre class="code" data-src="t7sync"></pre>
+  <ul>
+    <li>Todo objeto lleva un cerrojo (monitor). Al entrar, el hilo lo coge; si lo tiene otro, espera en estado <b>BLOCKED</b>.</li>
+    <li>Al salir lo suelta, <b>aunque salga por una excepción</b>: no se puede olvidar.</li>
+    <li>El cerrojo es <code>static final</code>: <b>uno solo</b> para todos los hilos. Esa es la clave.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Escribes</th><th>Cerrojo que usa</th></tr>
+    <tr><td><code>synchronized void m()</code></td><td><code>this</code>, el objeto sobre el que se llama (todos los hilos deben usar <b>el mismo</b> objeto)</td></tr>
+    <tr><td><code>static synchronized void m()</code></td><td>La clase (<code>Banco.class</code>)</td></tr>
+    <tr><td><code>synchronized (obj) { … }</code></td><td><code>obj</code></td></tr>
+  </table></div>
+  <h3>El cajero arreglado</h3>
+  <pre class="code" data-src="t7cajero"></pre>
+  <p>Mientras Ana está dentro, Luis espera en BLOCKED; cuando entra, el saldo ya es 20 y el <code>if</code> falla. Puede ganar cualquiera de los dos, pero <b>solo retira uno</b>.</p>
+  <div class="note ok"><b>Dos reglas:</b> un único cerrojo compartido por todos los hilos que tocan el dato, y una sección crítica <b>pequeña</b> (nada de <code>sleep</code> ni escrituras a disco dentro si no hace falta, porque los demás están parados). <code>getValor()</code> también va <code>synchronized</code>: leer mientras otro escribe tampoco es seguro.</div>
+
+  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <div data-gaps="tg4"></div>
+
+  <h2><span class="tag">Fallo</span> Parece protegido y falla igual</h2>
+  <div data-bug="tb1"></div>
+
+  <h2><span class="tag">Código</span> Escríbelo desde cero · La discoteca</h2>
+  <div data-free="tf4"></div>
+
+  <h2><span class="tag">Test</span> Condición de carrera y synchronized</h2>
+  <div data-quiz="t7"></div>
+</section>
+
+<!-- =============== TEMA 2 · BLOQUE 8 (apartado 8) =============== -->
+<section data-block="t8" hidden>
+  <div class="eyebrow">Tema 2 · Apartado 8 · Clases atómicas</div>
+  <h1>Leer, sumar y escribir de un solo golpe</h1>
+  <p class="lead">Si el problema es que <code>cuenta++</code> son tres pasos, la otra solución es una operación que los haga <b>de una vez</b>, sin que nadie se cuele en medio.</p>
+
+  <h2><span class="tag">Teoría</span> AtomicInteger</h2>
+  <pre class="code" data-src="t8atom"></pre>
+  <ul>
+    <li><b>Atómica</b> = indivisible: ningún otro hilo puede verla a medias. Sale siempre 400 000.</li>
+    <li>No se usa con <code>++</code>, sino con sus métodos. Está en <code>java.util.concurrent.atomic</code>.</li>
+    <li><b>No usa cerrojos</b> (lo hace el procesador con instrucciones especiales): ningún hilo se queda BLOCKED.</li>
+  </ul>
+  <div class="tbl"><table>
+    <tr><th>Método</th><th>Qué hace</th></tr>
+    <tr><td><code>get()</code> / <code>set(v)</code></td><td>Leer / escribir</td></tr>
+    <tr><td><code>incrementAndGet()</code></td><td>Suma 1 y devuelve el valor <b>nuevo</b> (como <code>++x</code>)</td></tr>
+    <tr><td><code>getAndIncrement()</code></td><td>Devuelve el valor <b>antiguo</b> y suma 1 (como <code>x++</code>)</td></tr>
+    <tr><td><code>decrementAndGet()</code></td><td>Resta 1 y devuelve el nuevo</td></tr>
+    <tr><td><code>addAndGet(n)</code></td><td>Suma <code>n</code> y devuelve el nuevo</td></tr>
+  </table></div>
+  <p>También existen <code>AtomicLong</code>, <code>AtomicBoolean</code> y <code>AtomicReference</code>. Los contadores deben ser <code>static</code> (o un objeto compartido): si fueran locales, cada hilo tendría el suyo.</p>
+
+  <h2><span class="tag">Teoría</span> ¿synchronized o atómica?</h2>
+  <div class="tbl"><table>
+    <tr><th>Situación</th><th>Usa</th><th>Por qué</th></tr>
+    <tr><td>Un contador</td><td><code>AtomicInteger</code></td><td>Una variable, una operación. Más corto y no bloquea.</td></tr>
+    <tr><td>El cajero (comprobar y actuar)</td><td><code>synchronized</code></td><td>El <code>if</code> y la resta son dos pasos que van juntos.</td></tr>
+    <tr><td>Varias variables a la vez</td><td><code>synchronized</code></td><td>Mover dinero entre dos cuentas: nadie debe ver el estado a medias.</td></tr>
+    <tr><td>Hilos que solo leen</td><td>Nada</td><td>Leer a la vez es seguro.</td></tr>
+    <tr><td>Cada hilo con sus datos</td><td>Nada</td><td>No hay nada compartido.</td></tr>
+  </table></div>
+  <div class="note ok"><b>La mejor sincronización es no necesitarla:</b> que cada hilo cuente en una variable local y al final se sumen los resultados.</div>
+
+  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <div data-gaps="tg5"></div>
+
+  <h2><span class="tag">Código</span> Escríbelo desde cero · Las votaciones</h2>
+  <div data-free="tf5"></div>
+
+  <h2><span class="tag">Test</span> Clases atómicas</h2>
+  <div data-quiz="t8"></div>
+</section>
+
+<!-- =============== TEMA 2 · BLOQUE 9 (apartado 9) =============== -->
+<section data-block="t9" hidden>
+  <div class="eyebrow">Tema 2 · Apartado 9 · Lock</div>
+  <h1>Un cerrojo que coges y sueltas tú</h1>
+  <p class="lead"><code>synchronized</code> coge y suelta el cerrojo solo. <code>ReentrantLock</code> (paquete <code>java.util.concurrent.locks</code>) hace lo mismo, pero lo manejas a mano, y sabe hacer cosas que <code>synchronized</code> no sabe: <b>no esperar</b> o <b>esperar como mucho un tiempo</b>.</p>
+
+  <h2><span class="tag">Teoría</span> lock, unlock y la regla de oro</h2>
+  <pre class="code" data-src="t9lock"></pre>
+  <div class="tbl"><table>
+    <tr><th>Método</th><th>Qué hace</th></tr>
+    <tr><td><code>lock()</code></td><td>Coge el cerrojo. Si lo tiene otro, <b>espera</b> (estado WAITING).</td></tr>
+    <tr><td><code>unlock()</code></td><td>Lo suelta y deja pasar al siguiente.</td></tr>
+    <tr><td><code>tryLock()</code></td><td>Si está libre lo coge y devuelve <code>true</code>; si está ocupado, <b>no espera</b> y devuelve <code>false</code>.</td></tr>
+    <tr><td><code>tryLock(2, TimeUnit.SECONDS)</code></td><td>Espera como mucho 2 s. Devuelve <code>true</code>/<code>false</code> y lanza <code>InterruptedException</code>.</td></tr>
+    <tr><td><code>new ReentrantLock(true)</code></td><td>Justo: lo da al que lleva más tiempo esperando. Evita la <b>inanición</b>.</td></tr>
+  </table></div>
+  <div class="note"><b>unlock() siempre en un finally.</b> Con <code>Lock</code> eres tú quien suelta. Si salta una excepción entre <code>lock()</code> y <code>unlock()</code> y el <code>unlock()</code> no está en el <code>finally</code>, el cerrojo se queda cogido para siempre y los demás hilos esperan eternamente.</div>
+
+  <h2><span class="tag">Teoría</span> tryLock: la taquilla en la que nadie hace cola</h2>
+  <pre class="code" data-src="t9try"></pre>
+  <p>El primero coge el cerrojo y tarda 200 ms; los otros prueban, lo ven ocupado y se van. Por eso sobran entradas aunque hay cuatro clientes.</p>
+  <div class="tbl"><table>
+    <tr><th>Necesitas…</th><th>Usa</th></tr>
+    <tr><td>Lo normal: proteger una sección crítica</td><td><code>synchronized</code> (más corto, no se te olvida soltar)</td></tr>
+    <tr><td>No esperar si está ocupado</td><td><code>tryLock()</code></td></tr>
+    <tr><td>Esperar con límite</td><td><code>tryLock(t, unidad)</code></td></tr>
+    <tr><td>Respetar el orden de llegada</td><td><code>new ReentrantLock(true)</code></td></tr>
+    <tr><td>Escapar de un interbloqueo</td><td><code>tryLock()</code> en el segundo cerrojo; si falla, soltar el primero y reintentar</td></tr>
+  </table></div>
+
+  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <div data-gaps="tg6"></div>
+
+  <h2><span class="tag">Fallo</span> El cerrojo que nunca se suelta</h2>
+  <div data-bug="tb2"></div>
+
+  <h2><span class="tag">Código</span> Escríbelo desde cero · La fotocopiadora</h2>
+  <div data-free="tf6"></div>
+
+  <h2><span class="tag">Test</span> Lock y tryLock</h2>
+  <div data-quiz="t9"></div>
+</section>
+
+<!-- =============== TEMA 2 · BLOQUE 10 (apartado 10) =============== -->
+<section data-block="t10" hidden>
+  <div class="eyebrow">Tema 2 · Apartado 10 · Productor-consumidor</div>
+  <h1>Unos hilos producen, otros consumen</h1>
+  <p class="lead">El panadero deja pan en el mostrador y el cliente se lo lleva. Entre los dos hay un sitio compartido de tamaño limitado, y dos momentos en que alguien tiene que esperar.</p>
+
+  <h2><span class="tag">Teoría</span> El problema y la BlockingQueue</h2>
+  <div class="tbl"><table>
+    <tr><th>Situación</th><th>Quién espera</th><th>Hasta cuándo</th></tr>
+    <tr><td>Mostrador <b>lleno</b></td><td>El productor</td><td>Hasta que el consumidor se lleve algo</td></tr>
+    <tr><td>Mostrador <b>vacío</b></td><td>El consumidor</td><td>Hasta que el productor deje algo</td></tr>
+  </table></div>
+  <p>Se podría hacer a mano con <code>synchronized</code>, <code>wait()</code> y <code>notify()</code>, pero es fácil equivocarse. Java trae la <b>cola bloqueante</b> (<code>java.util.concurrent</code>), que ya está protegida por dentro:</p>
+  <div class="tbl"><table>
+    <tr><th>Método / clase</th><th>Qué hace</th></tr>
+    <tr><td><code>cola.put(x)</code></td><td>Mete al final. Si está <b>llena</b>, espera.</td></tr>
+    <tr><td><code>cola.take()</code></td><td>Saca el primero. Si está <b>vacía</b>, espera.</td></tr>
+    <tr><td><code>new ArrayBlockingQueue&lt;&gt;(3)</code></td><td>Con tamaño máximo 3.</td></tr>
+    <tr><td><code>new LinkedBlockingQueue&lt;&gt;()</code></td><td>Sin límite: <code>put()</code> nunca espera.</td></tr>
+  </table></div>
+  <p><code>put()</code> y <code>take()</code> lanzan <code>InterruptedException</code>. No hace falta <code>synchronized</code> ni <code>Lock</code>.</p>
+  <h3>La panadería</h3>
+  <pre class="code" data-src="t10pan"></pre>
+  <p>El panadero va más rápido y llena el mostrador; desde ahí, <code>put()</code> le hace esperar y va <b>al ritmo del cliente</b>. Nadie ha escrito ningún cerrojo: lo hace todo la cola.</p>
+
+  <h2><span class="tag">Teoría</span> El aviso de fin</h2>
+  <p>Si el consumidor no sabe cuántas cosas llegarán, se mete en la cola un valor especial, <code>"FIN"</code>. Cuando lo saca, termina.</p>
+  <div class="grid">
+    <div class="cell"><b>¿Cuántos?</b><span><b>Uno por consumidor</b>: cada <code>"FIN"</code> solo lo saca uno. Con 3 consumidores, 3 avisos.</span></div>
+    <div class="cell"><b>¿Quién lo pone?</b><span>Quien sabe que <b>todos</b> los productores han acabado: el <code>main</code>, después de sus <code>join()</code>. Un productor no puede, porque no sabe si los otros han terminado.</span></div>
+    <div class="cell dark"><b>Si pones pocos</b><span>Algún consumidor se queda en <code>take()</code> para siempre y el programa no acaba.</span></div>
+  </div>
+
+  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <div data-gaps="tg7"></div>
+
+  <h2><span class="tag">Fallo</span> El programa no termina nunca</h2>
+  <div data-bug="tb3"></div>
+
+  <h2><span class="tag">Código</span> Escríbelo desde cero · La pizzería</h2>
+  <div data-free="tf7"></div>
+
+  <h2><span class="tag">Test</span> Productor-consumidor</h2>
+  <div data-quiz="t10"></div>
+</section>
+
+<!-- =============== TEMA 2 · BLOQUE 11 (apartado 11) =============== -->
+<section data-block="t11" hidden>
+  <div class="eyebrow">Tema 2 · Apartado 11 · Interbloqueo e inanición</div>
+  <h1>Dos hilos esperándose para siempre</h1>
+  <p class="lead">Los cerrojos arreglan las condiciones de carrera, pero traen un problema nuevo: el <b>interbloqueo</b> (<i>deadlock</i>). El programa se queda parado, sin ningún error.</p>
+
+  <h2><span class="tag">Teoría</span> Un tenedor y un cuchillo</h2>
+  <pre class="code" data-src="t11dead"></pre>
+  <div class="tbl"><table>
+    <tr><th>t</th><th>Ana</th><th>Luis</th></tr>
+    <tr><td>1</td><td>coge el tenedor</td><td></td></tr>
+    <tr><td>2</td><td></td><td>coge el cuchillo</td></tr>
+    <tr><td>3</td><td>quiere el cuchillo: lo tiene Luis → <b>espera</b></td><td></td></tr>
+    <tr><td>4</td><td></td><td>quiere el tenedor: lo tiene Ana → <b>espera</b></td></tr>
+    <tr><td>5</td><td>sigue esperando… (BLOCKED)</td><td>sigue esperando… (BLOCKED)</td></tr>
+  </table></div>
+  <p><b>Truco para verlo sin que se cuelgue:</b> hilos <b>demonio</b> + <code>join(2000)</code> + <code>isAlive()</code>. El estado sale <code>BLOCKED</code> con <code>synchronized</code> y <code>WAITING</code> con <code>lock()</code>.</p>
+
+  <h2><span class="tag">Teoría</span> Las cuatro condiciones</h2>
+  <div class="tbl"><table>
+    <tr><th>Condición</th><th>En el ejemplo</th></tr>
+    <tr><td><b>Exclusión mutua</b>: cada recurso es de uno en uno</td><td>Solo hay un tenedor y un cuchillo</td></tr>
+    <tr><td><b>Retener y esperar</b>: tengo uno y espero otro</td><td>Ana tiene el tenedor y espera el cuchillo</td></tr>
+    <tr><td><b>Sin expropiación</b>: nadie me lo quita</td><td>Nadie le quita el tenedor a Ana</td></tr>
+    <tr><td><b>Espera circular</b>: A espera a B y B a A</td><td>Ana espera a Luis y Luis a Ana</td></tr>
+  </table></div>
+  <p>Tienen que darse <b>las cuatro a la vez</b>; basta con romper una.</p>
+  <div class="grid">
+    <div class="cell"><b>Solución 1 · mismo orden</b><span>Todos cogen los cerrojos <b>en el mismo orden</b> (primero el tenedor). Rompe la espera circular. Es la más sencilla.</span></div>
+    <div class="cell"><b>Solución 2 · soltar y reintentar</b><span>Pedir el segundo con <code>tryLock()</code>; si no se consigue, soltar el primero, esperar un poco y volver a intentarlo. Rompe «retener y esperar».</span></div>
+    <div class="cell"><b>Un solo cerrojo</b><span>Si cada hilo solo necesita un cerrojo, no puede haber interbloqueo.</span></div>
+  </div>
+
+  <h2><span class="tag">Teoría</span> Interbloqueo frente a inanición</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Interbloqueo</th><th>Inanición</th></tr>
+    <tr><td>¿Avanza el programa?</td><td>No: los implicados se quedan parados</td><td>Sí: los demás siguen trabajando</td></tr>
+    <tr><td>¿A quién afecta?</td><td>A todos los que se esperan en círculo</td><td>A uno o pocos hilos que nunca consiguen turno</td></tr>
+    <tr><td>Cómo se evita</td><td>Mismo orden, o <code>tryLock</code> y soltar</td><td>Cerrojo justo: <code>new ReentrantLock(true)</code></td></tr>
+  </table></div>
+
+  <h2><span class="tag">Código</span> Rellena los huecos</h2>
+  <div data-gaps="tg8"></div>
+
+  <h2><span class="tag">Fallo</span> ¿Qué línea provoca el interbloqueo?</h2>
+  <div data-bug="tb4"></div>
+
+  <h2><span class="tag">Código</span> Escríbelo desde cero · Transferencias entre cuentas</h2>
+  <div data-free="tf8"></div>
+
+  <h2><span class="tag">Test</span> Interbloqueo e inanición</h2>
+  <div data-quiz="t11"></div>
 </section>
 
 </main>
@@ -2179,7 +2546,7 @@ function renderNav(cur){
     const btn=document.createElement("button");
     btn.setAttribute("aria-current",b.id===cur);
     const k=BLOCKS.filter(x=>x.tema===b.tema).indexOf(b);
-    const tag=b.tema===0?(b.id==="r0"?"INICIO":b.id==="r12"?"FINAL":"NIV "+k):b.tema===2?"TID "+(k+1):"PID "+(100+k*7);
+    const tag=b.tema==="x"?"PRUEBA":b.tema===0?(b.id==="r0"?"INICIO":b.id==="r12"?"FINAL":"NIV "+k):b.tema===2?"TID "+(k+1):"PID "+(100+k*7);
     btn.innerHTML=`<span class="pid">${tag}</span><span>${b.name}</span><span class="state ${st==="run"?"run":st==="done"?"done":""}">${lab}</span>`;
     btn.onclick=()=>show(b.id,true);
     nav.appendChild(btn);
@@ -2498,7 +2865,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.atomic.AtomicInteger;`,
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.ReentrantLock;   // lock, tryLock, unlock`,
 r1ex:`import java.io.IOException;                       // hace falta para el catch
 
 public class PrimerProceso {
@@ -4103,36 +4471,28 @@ r12:[
 
 /* ---------- calendario y lista final ---------- */
 const CAL=[
- ["Sáb 31 oct","Empieza aquí + Nivel 1","r1"],
- ["Dom 1 nov","Niveles 2 y 3","r3"],
- ["Lun 2 nov","Niveles 4 y 5","r5"],
- ["Mar 3 nov","Niveles 6 y 7","r7"],
- ["Mié 4 nov","Por la mañana, Nivel 8. Clase: sincronización","r8"],
- ["Jue 5 nov","Nivel 9 (lo de la clase de ayer)","r9"],
- ["Vie 6 – Dom 8 nov","Boletín del Tema 1, ejercicios 5 a 8, en tu PC","r12"],
- ["Lun 9 – Mar 10 nov","Nivel 10 (antes de la clase)","r10"],
- ["Mié 11 nov","Clase: productor-consumidor y semáforos","t1"],
- ["Jue 12 – Vie 13 nov","Nivel 11","r11"],
- ["Sáb 14 – Dom 15 nov","Boletín del Tema 1, ejercicios 9 y 10","r12"],
- ["Lun 16 – Mar 17 nov","Repaso del Tema 2 en la web (bloques TID 1 a 6)","t1"],
- ["18 – 25 nov","En clase empieza el Tema 3 (redes). Aparte, 20 min al día: un jefe de memoria","r12"],
- ["26 nov – 1 dic","Simulacro: lista «sin mirar» y test final","r12"],
- ["Mié 2 dic","Prueba de la 1.ª evaluación","r12"]];
+ ["Jue 3 dic","Lee el resumen para la prueba y haz su test","x0"],
+ ["Vie 4 dic","Condición de carrera, synchronized y atómicas (bloques TID 7 y 8)","t7"],
+ ["Sáb 5 dic","Lock y tryLock + productor-consumidor (TID 9 y 10)","t9"],
+ ["Dom 6 dic","Interbloqueo (TID 11) y R3, R4, R5 del repaso del profe en tu PC","t11"],
+ ["Lun 7 dic","Tema 1 en tu PC: R1 y R2 del repaso y los 6 tipos de ejercicio","x0"],
+ ["Mar 8 dic","Festivo: boletín 2 del Tema 2 (bloques A, B y C) y la lista «sin mirar»","r12"],
+ ["Mié 9 dic","Prueba de los Temas 1 y 2","x0"]];
 const RCHK=[
  "Lanzar un programa con ProcessBuilder, esperar y leer el código de salida",
  "Elegir la orden según el sistema con os.name",
  "Padre que lanza un hijo Java con -cp y argumentos; hijo con parseInt y System.exit",
  "Leer la salida del hijo con inputReader() y el bucle while readLine != null",
  "Escribir en la entrada del hijo con outputWriter() y cerrarla",
- "Lanzar N hijos a la vez con List<Process> y dos bucles",
+ "Lanzar N hijos a la vez con un array y dos bucles",
  "waitFor con límite, destroy y destroyForcibly",
- "Crear un hilo con lambda, start y join",
- "N hilos con un array, copia de i y tres bucles",
- "Arreglar una carrera con synchronized o AtomicInteger",
- "Productor-consumidor con wait/notifyAll (y con BlockingQueue)",
- "Semáforo con acquire/release en finally",
- "ExecutorService: submit, shutdown y awaitTermination",
- "Explicar interbloqueo, sus 4 condiciones y cómo evitarlo"];
+ "Crear un hilo con lambda y nombre, start y join",
+ "N hilos con un array, copia de i y bucles separados de start y join",
+ "Arreglar una carrera con synchronized (un único cerrojo) y con AtomicInteger",
+ "Proteger «comprobar y actuar» (el if y la resta juntos)",
+ "ReentrantLock con lock, try y unlock en el finally; tryLock con y sin tiempo",
+ "Productor-consumidor con ArrayBlockingQueue, put, take y un «FIN» por consumidor",
+ "Detectar un interbloqueo (demonios, join(2000), isAlive, getState) y arreglarlo con el mismo orden"];
 
 /* ---------- resaltado de código ---------- */
 function hl(src){
@@ -4230,17 +4590,858 @@ function renderMap(){
   });
 }
 function renderCal(){
-  const t=document.getElementById("rcal");if(!t)return;S.cal=S.cal||{};
-  t.innerHTML=`<tr><th>Cuándo</th><th>Qué hacer</th><th>Hecho</th></tr>`+CAL.map(([d,w,l],i)=>`<tr><td style="white-space:nowrap"><b>${esc(d)}</b></td><td><a href="#${l}" data-go="${l}">${esc(w)}</a></td><td><input type="checkbox" class="calck" data-i="${i}" ${S.cal[i]?"checked":""} aria-label="Hecho: ${esc(d)}"></td></tr>`).join("");
+  const t=document.getElementById("rcal");if(!t)return;S.cal9=S.cal9||{};
+  t.innerHTML=`<tr><th>Cuándo</th><th>Qué hacer</th><th>Hecho</th></tr>`+CAL.map(([d,w,l],i)=>`<tr><td style="white-space:nowrap"><b>${esc(d)}</b></td><td><a href="#${l}" data-go="${l}">${esc(w)}</a></td><td><input type="checkbox" class="calck" data-i="${i}" ${S.cal9[i]?"checked":""} aria-label="Hecho: ${esc(d)}"></td></tr>`).join("");
   t.querySelectorAll("a[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go,true);});
-  t.querySelectorAll(".calck").forEach(c=>c.onchange=()=>{S.cal[c.dataset.i]=c.checked;save();});
+  t.querySelectorAll(".calck").forEach(c=>c.onchange=()=>{S.cal9[c.dataset.i]=c.checked;save();});
 }
 function renderRchk(){
-  const h=document.getElementById("rchk");if(!h)return;S.rchk=S.rchk||{};
-  h.innerHTML=RCHK.map((c,i)=>`<label class="rchk"><input type="checkbox" data-i="${i}" ${S.rchk[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")+`<p class="status" id="rchkS"></p>`;
-  const upd=()=>{const n=RCHK.filter((_,i)=>S.rchk[i]).length;document.getElementById("rchkS").textContent=`${n}/${RCHK.length} de memoria`+(n===RCHK.length?" · listo para el examen":"");};
-  h.querySelectorAll("input").forEach(c=>c.onchange=()=>{S.rchk[c.dataset.i]=c.checked;save();upd();});upd();
+  const h=document.getElementById("rchk");if(!h)return;S.rchk9=S.rchk9||{};
+  h.innerHTML=RCHK.map((c,i)=>`<label class="rchk"><input type="checkbox" data-i="${i}" ${S.rchk9[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")+`<p class="status" id="rchkS"></p>`;
+  const upd=()=>{const n=RCHK.filter((_,i)=>S.rchk9[i]).length;document.getElementById("rchkS").textContent=`${n}/${RCHK.length} de memoria`+(n===RCHK.length?" · listo para el examen":"");};
+  h.querySelectorAll("input").forEach(c=>c.onchange=()=>{S.rchk9[c.dataset.i]=c.checked;save();upd();});upd();
 }
+
+
+/* ================= PRUEBA DEL 9 DE DICIEMBRE · TEMA 2 (apartados 6 a 11) ================= */
+BLOCKS.push(
+ {id:"t7",name:"Carrera y synchronized",tema:2},
+ {id:"t8",name:"Clases atómicas",tema:2},
+ {id:"t9",name:"Lock y tryLock",tema:2},
+ {id:"t10",name:"Productor-consumidor",tema:2},
+ {id:"t11",name:"Interbloqueo",tema:2});
+BLOCKS.unshift({id:"x0",name:"Resumen para la prueba",tema:"x"});
+TEMAS.x="Prueba · Mié 9 de diciembre";
+
+Object.assign(CODE,{
+/* ---- resumen: tema 1 ---- */
+xp1:`String so = System.getProperty("os.name").toLowerCase();
+ProcessBuilder pb = so.contains("win")
+        ? new ProcessBuilder("ping", "-n", "3", "localhost")    // Windows: -n
+        : new ProcessBuilder("ping", "-c", "3", "localhost");   // Linux/macOS: -c
+pb.inheritIO();                                  // su salida, en mi consola
+Process p = pb.start();
+int codigo = p.waitFor();                        // 0 = ha ido bien
+System.out.println("Código de salida: " + codigo);`,
+xp2:`Process p = new ProcessBuilder("ls", "-l").start();
+int lineas = 0;
+try (BufferedReader br = p.inputReader()) {
+    String linea;
+    while ((linea = br.readLine()) != null) {    // null = el hijo ya no escribe más
+        lineas++;
+        if (linea.contains(".java")) System.out.println(linea);
+    }
+}
+int codigo = p.waitFor();                        // SIEMPRE después de leer
+System.out.println(lineas + " líneas, código " + codigo);`,
+xp3:`// Hijo: recibe datos por args, escribe el resultado y sale con un código
+public class Doble {
+    public static void main(String[] args) {
+        try {
+            int n = Integer.parseInt(args[0]);
+            System.out.println(n * 2);                 // resultado: salida estándar
+        } catch (NumberFormatException e) {
+            System.err.println("No es un número");      // error: salida de errores
+            System.exit(1);                             // código distinto de 0
+        }
+    }
+}
+
+// Padre: lo lanza, lee el resultado y mira el código
+String cp = System.getProperty("java.class.path");
+Process hijo = new ProcessBuilder("java", "-cp", cp, "Doble", "21").start();
+String resultado;
+try (BufferedReader br = hijo.inputReader()) {
+    resultado = br.readLine();
+}
+int codigo = hijo.waitFor();
+System.out.println(codigo == 0 ? "Resultado: " + resultado : "Error, código " + codigo);
+// Si tus clases están en un paquete: "tema1.Doble", no "Doble"`,
+xp4:`Process[] hijos = new Process[3];
+for (int i = 0; i < hijos.length; i++) {         // 1. lanzar TODOS
+    hijos[i] = new ProcessBuilder("java", "-cp", cp, "Hijo", String.valueOf(i)).start();
+}
+int suma = 0;
+for (Process h : hijos) {                         // 2. después, leer y esperar a cada uno
+    try (BufferedReader br = h.inputReader()) {
+        suma += Integer.parseInt(br.readLine());
+    }
+    h.waitFor();
+}
+System.out.println("Total: " + suma);`,
+xp5:`if (p.waitFor(3, TimeUnit.SECONDS)) {               // true si acaba a tiempo
+    System.out.println("Terminó con código " + p.exitValue());
+} else {
+    p.destroy();                                    // le pide que termine
+    if (!p.waitFor(2, TimeUnit.SECONDS)) {
+        p.destroyForcibly();                        // si no hace caso, a la fuerza
+    }
+    System.out.println("¿Sigue vivo? " + p.isAlive());
+}`,
+xp6:`// Mandarle datos: escribir y CERRAR (si no, el hijo espera más datos para siempre)
+try (BufferedWriter w = p.outputWriter()) {
+    w.write("hola");
+    w.newLine();
+}
+
+// Redirecciones: de fichero a fichero sin pasar por el padre
+ProcessBuilder pb = new ProcessBuilder("sort");
+pb.redirectInput(new File("entrada.txt"));
+pb.redirectOutput(new File("salida.txt"));
+pb.start().waitFor();`,
+/* ---- resumen: tema 2 ---- */
+xh1:`Thread[] hilos = new Thread[4];
+for (int i = 0; i < hilos.length; i++) {
+    int id = i + 1;                                  // copia: la lambda no puede usar i
+    hilos[i] = new Thread(() -> {
+        String yo = Thread.currentThread().getName();
+        System.out.println(yo + " trabaja");
+    }, "Hilo-" + id);
+    hilos[i].start();                                // primero arrancar todos...
+}
+for (Thread h : hilos) {
+    h.join();                                        // ...y después esperarlos
+}
+System.out.println("Todos han terminado");`,
+xh2:`Thread h = new Thread(() -> System.out.println("soy " + Thread.currentThread().getName()), "Ayudante");
+System.out.println(h.getState());   // NEW
+h.run();                            // soy main  (run() NO crea hilo)
+h.start();                          // soy Ayudante
+h.join();
+System.out.println(h.getState());   // TERMINATED
+// sleep → TIMED_WAITING · esperando un synchronized → BLOCKED · join() o lock() → WAITING`,
+xh3:`// Forma 1: synchronized con UN cerrojo para todos
+static int total = 0;
+static final Object cerrojo = new Object();
+synchronized (cerrojo) {
+    total += 5;
+}
+
+// Forma 2: AtomicInteger (solo para una variable y una operación)
+static final AtomicInteger total2 = new AtomicInteger();
+total2.addAndGet(5);
+
+// Comprobar y actuar: las dos cosas JUNTAS (aquí AtomicInteger no basta)
+static synchronized boolean entrar() {
+    if (aforo > 0) {
+        aforo--;
+        return true;
+    }
+    return false;
+}`,
+xh4:`static final ReentrantLock cerrojo = new ReentrantLock();   // uno para todos
+
+cerrojo.lock();                                  // forma normal: espera si está ocupado
+try {
+    // sección crítica
+} finally {
+    cerrojo.unlock();                            // SIEMPRE en el finally
+}
+
+if (cerrojo.tryLock(1, TimeUnit.SECONDS)) {      // o tryLock() para no esperar nada
+    try {
+        // usar el recurso
+    } finally {
+        cerrojo.unlock();
+    }
+} else {
+    System.out.println("Ocupado: me voy");
+}`,
+xh5:`BlockingQueue<String> cola = new ArrayBlockingQueue<>(3);
+
+// Productor
+cola.put(dato);                                  // espera si la cola está llena
+
+// Consumidor
+while (true) {
+    String d = cola.take();                      // espera si la cola está vacía
+    if (d.equals("FIN")) {
+        break;
+    }
+    // procesar d
+}
+
+// main: cuando han terminado TODOS los productores
+productor1.join();
+productor2.join();
+for (int i = 0; i < NUM_CONSUMIDORES; i++) {
+    cola.put("FIN");                             // un "FIN" por cada consumidor
+}`,
+xh6:`// Detectarlo sin que el programa se quede colgado
+hilo1.setDaemon(true);
+hilo2.setDaemon(true);
+hilo1.start();
+hilo2.start();
+hilo1.join(2000);
+hilo2.join(2000);
+if (hilo1.isAlive() && hilo2.isAlive()) {
+    System.out.println("¡Interbloqueo! " + hilo1.getState() + " " + hilo2.getState());
+}
+
+// Arreglarlo: TODOS los hilos cogen los cerrojos en el mismo orden
+synchronized (a) {
+    synchronized (b) {
+        // ...
+    }
+}`,
+/* ---- bloques nuevos ---- */
+t7sync:`public class ContadorSync {
+    static int cuenta = 0;
+    static final Object cerrojo = new Object();      // UNO, compartido por todos
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] hilos = new Thread[4];
+        for (int i = 0; i < 4; i++) {
+            hilos[i] = new Thread(() -> {
+                for (int j = 0; j < 100_000; j++) {
+                    synchronized (cerrojo) {
+                        cuenta++;                    // sección crítica
+                    }
+                }
+            });
+            hilos[i].start();
+        }
+        for (Thread h : hilos) {
+            h.join();
+        }
+        System.out.println("Esperado 400000, obtenido " + cuenta);   // siempre 400000
+    }
+}`,
+t7cajero:`static int saldo = 100;
+
+static synchronized void retirar(String quien, int cantidad) {   // cerrojo: la clase
+    if (saldo >= cantidad) {                     // comprobar...
+        saldo -= cantidad;                       // ...y actuar, sin que nadie se cuele
+        System.out.println(quien + " retira " + cantidad + ". Saldo: " + saldo);
+    } else {
+        System.out.println(quien + ": saldo insuficiente");
+    }
+}
+// Ana retira 80. Saldo: 20
+// Luis: saldo insuficiente`,
+t8atom:`import java.util.concurrent.atomic.AtomicInteger;
+
+public class ContadorAtomico {
+    static final AtomicInteger cuenta = new AtomicInteger(0);
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] hilos = new Thread[4];
+        for (int i = 0; i < 4; i++) {
+            hilos[i] = new Thread(() -> {
+                for (int j = 0; j < 100_000; j++) {
+                    cuenta.incrementAndGet();        // en vez de cuenta++
+                }
+            });
+            hilos[i].start();
+        }
+        for (Thread h : hilos) {
+            h.join();
+        }
+        System.out.println("Esperado 400000, obtenido " + cuenta.get());
+    }
+}`,
+t9lock:`import java.util.concurrent.locks.ReentrantLock;
+
+static int cuenta = 0;
+static final ReentrantLock cerrojo = new ReentrantLock();   // uno para todos
+
+// dentro de cada hilo:
+cerrojo.lock();              // coger (espera si lo tiene otro)
+try {
+    cuenta++;                // sección crítica
+} finally {
+    cerrojo.unlock();        // soltar SIEMPRE: si va bien, si hay return y si salta excepción
+}`,
+t9try:`static int entradas = 2;
+static final ReentrantLock cerrojo = new ReentrantLock();
+
+static void comprar(String quien) {
+    if (cerrojo.tryLock()) {                     // ¿libre? si no, no espero
+        try {
+            if (entradas > 0) {
+                Thread.sleep(200);               // la venta tarda (try/catch omitido)
+                entradas--;
+                System.out.println(quien + " compra. Quedan " + entradas);
+            } else {
+                System.out.println(quien + ": agotado");
+            }
+        } finally {
+            cerrojo.unlock();
+        }
+    } else {
+        System.out.println(quien + " ve la taquilla ocupada y se va");
+    }
+}`,
+t10pan:`BlockingQueue<String> mostrador = new ArrayBlockingQueue<>(3);   // caben 3 panes
+
+Thread panadero = new Thread(() -> {
+    try {
+        for (int i = 1; i <= 8; i++) {
+            Thread.sleep(100);                   // hornear es rápido
+            mostrador.put("pan " + i);           // si está lleno, espera aquí
+        }
+    } catch (InterruptedException e) {
+        return;
+    }
+});
+Thread cliente = new Thread(() -> {
+    try {
+        for (int i = 1; i <= 8; i++) {
+            String pan = mostrador.take();       // si está vacío, espera aquí
+            System.out.println("    Cliente se lleva " + pan);
+            Thread.sleep(400);                   // comer es lento
+        }
+    } catch (InterruptedException e) {
+        return;
+    }
+});
+panadero.start();
+cliente.start();
+panadero.join();
+cliente.join();`,
+t11dead:`static final Object tenedor = new Object();
+static final Object cuchillo = new Object();
+
+Thread ana = new Thread(() -> {
+    synchronized (tenedor) {                     // Ana: tenedor y luego cuchillo
+        pausa();
+        synchronized (cuchillo) { System.out.println("Ana come"); }
+    }
+}, "Ana");
+Thread luis = new Thread(() -> {
+    synchronized (cuchillo) {                    // Luis: cuchillo y luego tenedor  ← el problema
+        pausa();
+        synchronized (tenedor) { System.out.println("Luis come"); }
+    }
+}, "Luis");
+ana.setDaemon(true);                             // para que el programa pueda acabar
+luis.setDaemon(true);
+ana.start();
+luis.start();
+ana.join(2000);                                  // espero como mucho 2 s
+luis.join(2000);
+if (ana.isAlive() && luis.isAlive()) {
+    System.out.println("¡Interbloqueo! " + ana.getState() + " " + luis.getState());   // BLOCKED BLOCKED
+}`
+});
+
+Object.assign(GAPS,{
+tg4:{t:"El cajero protegido",d:"Un único cerrojo para todos y la comprobación dentro de la sección crítica.",code:
+`static int saldo = 100;
+static ⟦final⟧ Object cerrojo = new Object();   // uno para todos
+
+static void retirar(String quien, int cantidad) {
+    ⟦synchronized⟧ (⟦cerrojo⟧) {
+        ⟦if⟧ (saldo >= cantidad) {      // comprobar...
+            saldo -= cantidad;          // ...y actuar, juntos
+        }
+    }
+}
+
+// otra forma: todo el método, con la clase como cerrojo
+⟦static⟧ synchronized void retirar2(String quien, int cantidad) { /* ... */ }
+
+// Mientras un hilo está dentro, el que llega espera en estado:  ⟦BLOCKED⟧`},
+tg5:{t:"Contar descargas con atómicas",d:"Dos contadores compartidos y el resultado después de los join().",code:
+`import java.util.concurrent.atomic.⟦AtomicInteger⟧;
+
+static final AtomicInteger completadas = new AtomicInteger();
+static final AtomicInteger canceladas = new AtomicInteger();
+
+// en cada hilo:
+try {
+    Thread.sleep(seg * 1000L);
+    completadas.⟦incrementAndGet⟧();
+} catch (InterruptedException e) {
+    canceladas.incrementAndGet();
+}
+
+// en el main, después de los join():
+System.out.println("Completadas: " + completadas.⟦get⟧());
+
+// sumar 5 de golpe:           completadas.⟦addAndGet⟧(5);
+// devuelve el ANTIGUO y suma: completadas.⟦getAndIncrement⟧();`},
+tg6:{t:"La taquilla con espera limitada",d:"Espera como mucho 1 segundo y suelta el cerrojo pase lo que pase.",code:
+`static final ⟦ReentrantLock⟧ cerrojo = new ReentrantLock(⟦true⟧);   // respeta el orden de llegada
+
+if (cerrojo.⟦tryLock⟧(1, TimeUnit.⟦SECONDS⟧)) {
+    ⟦try⟧ {
+        entradas--;
+    } ⟦finally⟧ {
+        cerrojo.⟦unlock⟧();
+    }
+} else {
+    System.out.println("Ocupado: me voy");
+}`},
+tg7:{t:"Comandas: un camarero y dos cocineros",d:"El camarero mete 6 comandas; main avisa a los dos cocineros cuando ha terminado.",code:
+`BlockingQueue<String> comandas = new ⟦ArrayBlockingQueue⟧<>(3);
+
+Thread camarero = new Thread(() -> {
+    try {
+        for (int i = 1; i <= 6; i++) comandas.⟦put⟧("plato " + i);   // espera si está llena
+    } catch (InterruptedException e) { return; }
+});
+Runnable cocinar = () -> {
+    try {
+        while (true) {
+            String c = comandas.⟦take⟧();                       // espera si está vacía
+            if (c.⟦equals⟧("FIN")) ⟦break⟧;
+            System.out.println(Thread.currentThread().getName() + " cocina " + c);
+        }
+    } catch (InterruptedException e) { return; }
+};
+// ... start() de camarero, cocinero1 y cocinero2
+camarero.⟦join⟧();
+comandas.put("FIN");
+comandas.put("⟦FIN⟧");        // uno por cocinero`},
+tg8:{t:"Detectar el interbloqueo y arreglarlo",d:"Detectarlo sin colgarse y arreglarlo con el mismo orden de cerrojos.",code:
+`ana.⟦setDaemon⟧(true);          // la JVM no los espera al terminar
+luis.setDaemon(true);
+ana.start();
+luis.start();
+ana.⟦join⟧(2000);               // espero como mucho 2 s
+luis.join(2000);
+if (ana.⟦isAlive⟧() && luis.isAlive()) {
+    System.out.println("¡Interbloqueo! " + ana.⟦getState⟧());   // con synchronized sale BLOCKED
+}
+
+// Arreglo: Luis coge los cerrojos en el MISMO orden que Ana
+synchronized (⟦tenedor⟧) {
+    synchronized (⟦cuchillo⟧) {
+        System.out.println("Luis come");
+    }
+}`}
+});
+
+Object.assign(BUGS,{
+tb1:{d:"Cuatro hilos suman 100 000 cada uno con synchronized y aun así sale 326 241 en vez de 400 000.",code:[
+"static int cuenta = 0;",
+"",
+"hilos[i] = new Thread(() -> {",
+"    Object cerrojo = new Object();",
+"    for (int j = 0; j < 100_000; j++) {",
+"        synchronized (cerrojo) {",
+"            cuenta++;",
+"        }",
+"    }",
+"});"],bad:[3],
+why:"Cada hilo crea SU PROPIO cerrojo, así que nadie espera a nadie: no hay exclusión mutua. El cerrojo tiene que ser uno solo y compartido, fuera del hilo.",
+fix:"static final Object cerrojo = new Object();   // fuera del hilo: uno para todos"},
+tb2:{d:"El primer cliente compra bien, pero si salta una excepción al cobrar, los demás clientes se quedan esperando para siempre.",code:[
+"cerrojo.lock();",
+"try {",
+"    cobrar(cliente);",
+"    entradas--;",
+"    cerrojo.unlock();",
+"} catch (Exception e) {",
+"    System.out.println(\"Error al cobrar\");",
+"}"],bad:[4],
+why:"El unlock() está al final del try: si cobrar() lanza una excepción, no se ejecuta y el cerrojo se queda cogido para siempre. Tiene que ir en un finally, que se ejecuta siempre.",
+fix:"} finally {\n    cerrojo.unlock();\n}"},
+tb3:{d:"Un productor y dos consumidores comparten una cola. Se procesan todos los datos, pero el programa no termina nunca.",code:[
+"productor.start();",
+"consumidor1.start();",
+"consumidor2.start();",
+"productor.join();",
+"cola.put(\"FIN\");",
+"consumidor1.join();",
+"consumidor2.join();",
+"System.out.println(\"Terminado\");"],bad:[4],
+why:"Solo se mete un \"FIN\" y hay dos consumidores: uno lo saca y termina, y el otro se queda en take() esperando para siempre. Hace falta un aviso por consumidor.",
+fix:"cola.put(\"FIN\");\ncola.put(\"FIN\");   // uno por consumidor"},
+tb4:{d:"A veces el programa se queda parado sin dar error. Los dos hilos aparecen en estado BLOCKED.",code:[
+"Thread h1 = new Thread(() -> {",
+"    synchronized (impresora) {",
+"        synchronized (escaner) { fotocopiar(); }",
+"    }",
+"});",
+"Thread h2 = new Thread(() -> {",
+"    synchronized (escaner) {",
+"        synchronized (impresora) { fotocopiar(); }",
+"    }",
+"});"],bad:[6,7],
+why:"h2 coge los cerrojos en orden inverso a h1 (primero el escáner). Si h1 tiene la impresora y h2 el escáner, cada uno espera al otro: espera circular. Los dos hilos tienen que cogerlos en el mismo orden.",
+fix:"synchronized (impresora) {\n    synchronized (escaner) { fotocopiar(); }\n}"}
+});
+
+Object.assign(FREE,{
+tf4:{t:"La discoteca: 5 plazas, 8 personas",d:"Ocho hilos (Persona-1 … Persona-8) intentan entrar en una discoteca con aforo 5. Cada uno llama a entrar(), que comprueba si queda sitio y, si queda, espera 10 ms (el portero mira la entrada) y resta uno. Imprime «Persona-3 entra» o «Persona-3: completo». Al final, el main muestra las plazas libres: debe salir siempre 0, nunca un número negativo.",
+start:`public class Discoteca {
+    static int aforo = 5;
+
+    // 1. Método entrar(): comprobar Y restar protegidos juntos. Devuelve true si entra.
+
+    public static void main(String[] args) throws InterruptedException {
+        // 2. Crear y arrancar 8 hilos "Persona-1"...
+        // 3. Esperarlos en otro bucle
+        // 4. Mostrar las plazas libres
+    }
+}`,
+checks:[
+ ["entrar() es synchronized (o usas un bloque synchronized)",/synchronized/],
+ ["Comprobación con if (aforo > 0) dentro de la sección crítica",/synchronized[\s\S]*if\s*\(\s*aforo\s*>\s*0\s*\)/],
+ ["Restas una plaza (aforo--)",/aforo\s*--|aforo\s*-=\s*1/],
+ ["Pausa de 10 ms dentro",/sleep\s*\(\s*10\s*\)/],
+ ["Nombras los hilos \"Persona-\" + (i + 1)",/"Persona-"\s*\+\s*\(\s*\w+\s*\+\s*1\s*\)/],
+ ["Usas Thread.currentThread().getName()",/currentThread\s*\(\s*\)\s*\.\s*getName/],
+ ["Arrancas con start() y esperas con join() en un bucle aparte",/\.start\s*\(\s*\)[\s\S]*for\s*\([^)]*\)[\s\S]*\.join\s*\(/],
+ ["Imprimes las plazas libres al final",/libres|aforo\s*\)/i]],
+sol:`public class Discoteca {
+    static int aforo = 5;
+
+    static synchronized boolean entrar() {          // comprobar Y restar, juntos
+        if (aforo > 0) {
+            try {
+                Thread.sleep(10);                   // el portero mira la entrada
+            } catch (InterruptedException e) {
+                return false;
+            }
+            aforo--;
+            return true;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] personas = new Thread[8];
+        for (int i = 0; i < personas.length; i++) {
+            personas[i] = new Thread(() -> {
+                String yo = Thread.currentThread().getName();
+                if (entrar()) {
+                    System.out.println(yo + " entra");
+                } else {
+                    System.out.println(yo + ": completo");
+                }
+            }, "Persona-" + (i + 1));
+            personas[i].start();
+        }
+        for (Thread p : personas) {
+            p.join();
+        }
+        System.out.println("Plazas libres: " + aforo);   // siempre 0
+    }
+}`},
+tf5:{t:"Las votaciones: 4 mesas, 100 000 votos",d:"Cuatro hilos (Mesa-1 … Mesa-4) registran 25 000 votos cada uno: con Math.random() < 0.5 el voto es para A y si no para B. Usa dos AtomicInteger compartidos. Al final, después de los join(), imprime «A: … · B: … · Total: 100000».",
+start:`import java.util.concurrent.atomic.AtomicInteger;
+
+public class Votaciones {
+    // 1. Dos contadores atómicos compartidos
+
+    public static void main(String[] args) throws InterruptedException {
+        // 2. Cuatro hilos que votan 25 000 veces cada uno
+        // 3. join() de todos
+        // 4. Resultado y total
+    }
+}`,
+checks:[
+ ["Importas AtomicInteger",/import\s+java\.util\.concurrent\.atomic\.AtomicInteger/],
+ ["Contadores static (compartidos)",/static\s+(final\s+)?AtomicInteger/],
+ ["Sumas con incrementAndGet() o getAndIncrement()",/incrementAndGet|getAndIncrement/],
+ ["Usas Math.random()",/Math\.random\s*\(/],
+ ["Cuatro hilos con nombre \"Mesa-\"",/"Mesa-"/],
+ ["Esperas con join() en un bucle aparte",/\.start\s*\(\s*\)[\s\S]*for\s*\([^)]*\)[\s\S]*\.join\s*\(/],
+ ["Lees los valores con get()",/\.get\s*\(\s*\)/],
+ ["No usas ++ sobre un int compartido",{test:c=>!/static\s+int\s+\w+[\s\S]*\b\w+\s*\+\+/.test(c)}]],
+sol:`import java.util.concurrent.atomic.AtomicInteger;
+
+public class Votaciones {
+    static final AtomicInteger votosA = new AtomicInteger();
+    static final AtomicInteger votosB = new AtomicInteger();
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] mesas = new Thread[4];
+        for (int i = 0; i < mesas.length; i++) {
+            mesas[i] = new Thread(() -> {
+                for (int v = 0; v < 25_000; v++) {
+                    if (Math.random() < 0.5) {
+                        votosA.incrementAndGet();
+                    } else {
+                        votosB.incrementAndGet();
+                    }
+                }
+            }, "Mesa-" + (i + 1));
+            mesas[i].start();
+        }
+        for (Thread m : mesas) {
+            m.join();
+        }
+        int total = votosA.get() + votosB.get();
+        System.out.println("A: " + votosA.get() + " · B: " + votosB.get() + " · Total: " + total);
+    }
+}`},
+tf6:{t:"La fotocopiadora: esperar como mucho 1 segundo",d:"Cuatro alumnos (Ana, Luis, Marta, Pepe) quieren usar la única fotocopiadora, que tarda 700 ms. Cada uno espera como mucho 1 s con tryLock; si la consigue imprime «Ana fotocopia», y si no, «Marta se cansa de esperar y se va». Usa un cerrojo justo. Resultado típico: fotocopian dos y se van dos.",
+start:`import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class Fotocopiadora {
+    // 1. Un cerrojo justo, compartido
+
+    static void fotocopiar(String quien) {
+        // 2. tryLock con 1 segundo; dentro, try/finally con unlock
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        // 3. Un hilo por alumno, start y join
+    }
+}`,
+checks:[
+ ["Un ReentrantLock static compartido",/static\s+(final\s+)?ReentrantLock/],
+ ["Cerrojo justo: new ReentrantLock(true)",/new\s+ReentrantLock\s*\(\s*true\s*\)/],
+ ["tryLock(1, TimeUnit.SECONDS)",/tryLock\s*\(\s*1\s*,\s*TimeUnit\.SECONDS\s*\)/],
+ ["unlock() dentro de un finally",/finally\s*\{[^}]*unlock\s*\(\s*\)/],
+ ["Fotocopiar tarda 700 ms",/sleep\s*\(\s*700\s*\)/],
+ ["Rama else para el que se va",/else[\s\S]*se va/],
+ ["Capturas InterruptedException",/catch\s*\(\s*InterruptedException/],
+ ["Esperas a los hilos con join()",/\.join\s*\(\s*\)/]],
+sol:`import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class Fotocopiadora {
+    static final ReentrantLock fotocopiadora = new ReentrantLock(true);
+
+    static void fotocopiar(String quien) {
+        try {
+            if (fotocopiadora.tryLock(1, TimeUnit.SECONDS)) {
+                try {
+                    System.out.println(quien + " fotocopia");
+                    Thread.sleep(700);
+                } finally {
+                    fotocopiadora.unlock();
+                }
+            } else {
+                System.out.println(quien + " se cansa de esperar y se va");
+            }
+        } catch (InterruptedException e) {
+            System.out.println(quien + " interrumpido");
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        String[] alumnos = {"Ana", "Luis", "Marta", "Pepe"};
+        Thread[] hilos = new Thread[alumnos.length];
+        for (int i = 0; i < alumnos.length; i++) {
+            String nombre = alumnos[i];
+            hilos[i] = new Thread(() -> fotocopiar(nombre), nombre);
+            hilos[i].start();
+        }
+        for (Thread h : hilos) {
+            h.join();
+        }
+        System.out.println("Copistería cerrada");
+    }
+}
+// El primero fotocopia de 0 a 700 ms; el segundo lo consigue a los 700 ms.
+// Los otros dos llevan 1 s esperando cuando el cerrojo se libera a los 1400 ms: se van.`},
+tf7:{t:"La pizzería: 2 pizzeros y 2 motos",d:"Dos pizzeros hacen 3 pizzas cada uno (100 ms cada una) y las dejan en una barra donde caben 2. Dos repartidores (Moto1, Moto2) las cogen y tardan 250 ms en entregar cada una. Los repartidores no saben cuántas habrá: usa \"FIN\". Cuenta las entregas con un AtomicInteger y termina con «Pizzas repartidas: 6 (esperadas 6)».",
+start:`import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Pizzeria {
+    public static void main(String[] args) throws InterruptedException {
+        // 1. Barra de capacidad 2 y contador atómico
+        // 2. Runnable de los pizzeros (put)
+        // 3. Runnable de los repartidores (take hasta "FIN")
+        // 4. start de los cuatro, join de los pizzeros, dos "FIN", join de las motos
+    }
+}`,
+checks:[
+ ["Cola con new ArrayBlockingQueue<>(2)",/new\s+ArrayBlockingQueue\s*<\s*>\s*\(\s*2\s*\)/],
+ ["Los pizzeros dejan con put()",/\.put\s*\(\s*\w+\s*\)/],
+ ["Los repartidores cogen con take()",/\.take\s*\(\s*\)/],
+ ["Comparas con \"FIN\" usando equals",/\.equals\s*\(\s*"FIN"\s*\)|"FIN"\s*\.equals/],
+ ["Sales del bucle con break",/break\s*;/],
+ ["Cuentas con un AtomicInteger",/AtomicInteger[\s\S]*incrementAndGet/],
+ ["Pones DOS \"FIN\" (uno por moto), después del join de los pizzeros",/\.join\s*\(\s*\)[\s\S]*put\s*\(\s*"FIN"\s*\)[\s\S]*put\s*\(\s*"FIN"\s*\)|join\s*\(\s*\)[\s\S]*for\s*\([^)]*2[^)]*\)[\s\S]*put\s*\(\s*"FIN"/],
+ ["Imprimes el total al final",/repartidas/i]],
+sol:`import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Pizzeria {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<String> barra = new ArrayBlockingQueue<>(2);
+        AtomicInteger repartidas = new AtomicInteger();
+
+        Runnable hornear = () -> {
+            String yo = Thread.currentThread().getName();
+            try {
+                for (int i = 1; i <= 3; i++) {
+                    Thread.sleep(100);
+                    String pizza = yo + "-pizza" + i;
+                    barra.put(pizza);                   // espera si la barra está llena
+                    System.out.println(yo + " deja " + pizza);
+                }
+            } catch (InterruptedException e) {
+                return;
+            }
+        };
+        Runnable repartir = () -> {
+            String yo = Thread.currentThread().getName();
+            try {
+                while (true) {
+                    String pizza = barra.take();        // espera si está vacía
+                    if (pizza.equals("FIN")) {
+                        break;
+                    }
+                    Thread.sleep(250);
+                    repartidas.incrementAndGet();
+                    System.out.println("    " + yo + " entrega " + pizza);
+                }
+            } catch (InterruptedException e) {
+                return;
+            }
+        };
+
+        Thread p1 = new Thread(hornear, "Pizzero1");
+        Thread p2 = new Thread(hornear, "Pizzero2");
+        Thread r1 = new Thread(repartir, "Moto1");
+        Thread r2 = new Thread(repartir, "Moto2");
+        p1.start(); p2.start(); r1.start(); r2.start();
+        p1.join();
+        p2.join();
+        barra.put("FIN");                               // uno por repartidor
+        barra.put("FIN");
+        r1.join();
+        r2.join();
+        System.out.println("Pizzas repartidas: " + repartidas.get() + " (esperadas 6)");
+    }
+}`},
+tf8:{t:"Transferencias: provocar el interbloqueo y arreglarlo",d:"Dos cuentas (id 1 y 2, 100 € cada una). Un hilo transfiere 30 € de A a B y otro 50 € de B a A. transferir() bloquea primero el origen y luego el destino, con una pausa de 100 ms entre medias: eso provoca el interbloqueo. 1) Detéctalo con hilos demonio, join(2000) e isAlive(). 2) Arréglalo cogiendo siempre primero la cuenta con el id más pequeño. Resultado arreglado: «A: 120 · B: 80 · Total: 200».",
+start:`public class Banco {
+    static class Cuenta {
+        final int id;
+        int saldo;
+        Cuenta(int id, int saldo) { this.id = id; this.saldo = saldo; }
+    }
+
+    static void transferir(Cuenta origen, Cuenta destino, int cantidad) {
+        // ARREGLADO: primero la de id más pequeño, luego la otra
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        // dos hilos en sentidos opuestos, demonios, join(2000) e isAlive()
+    }
+}`,
+checks:[
+ ["Comparas los id para decidir el orden",/\.id\s*<\s*\w+\.id|\.id\s*>\s*\w+\.id/],
+ ["Dos synchronized anidados",/synchronized\s*\([^)]*\)\s*\{[\s\S]*synchronized\s*\(/],
+ ["Pausa de 100 ms entre los dos cerrojos",/sleep\s*\(\s*100\s*\)/],
+ ["Mueves el dinero (resta en origen, suma en destino)",/saldo\s*-=[\s\S]*saldo\s*\+=|saldo\s*\+=[\s\S]*saldo\s*-=/],
+ ["Hilos demonio con setDaemon(true)",/setDaemon\s*\(\s*true\s*\)/],
+ ["Esperas como mucho 2 s con join(2000)",/join\s*\(\s*2000\s*\)/],
+ ["Compruebas con isAlive()",/isAlive\s*\(\s*\)/],
+ ["Muestras el estado con getState() si se cuelgan",/getState\s*\(\s*\)/]],
+sol:`public class Banco {
+    static class Cuenta {
+        final int id;
+        int saldo;
+        Cuenta(int id, int saldo) { this.id = id; this.saldo = saldo; }
+    }
+
+    static void pausa() {
+        try { Thread.sleep(100); } catch (InterruptedException e) { /* nada */ }
+    }
+
+    // Con synchronized (origen) { synchronized (destino) {...} } hay interbloqueo:
+    // el hilo 1 bloquea A y espera B; el hilo 2 bloquea B y espera A.
+    static void transferir(Cuenta origen, Cuenta destino, int cantidad) {
+        Cuenta primera = origen.id < destino.id ? origen : destino;   // siempre el mismo orden
+        Cuenta segunda = origen.id < destino.id ? destino : origen;
+        synchronized (primera) {
+            pausa();
+            synchronized (segunda) {
+                origen.saldo -= cantidad;
+                destino.saldo += cantidad;
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Cuenta a = new Cuenta(1, 100);
+        Cuenta b = new Cuenta(2, 100);
+        Thread h1 = new Thread(() -> transferir(a, b, 30));
+        Thread h2 = new Thread(() -> transferir(b, a, 50));
+        h1.setDaemon(true);
+        h2.setDaemon(true);
+        h1.start();
+        h2.start();
+        h1.join(2000);
+        h2.join(2000);
+        if (h1.isAlive() && h2.isAlive()) {
+            System.out.println("¡Interbloqueo! " + h1.getState() + " " + h2.getState());
+        } else {
+            System.out.println("A: " + a.saldo + " · B: " + b.saldo + " · Total: " + (a.saldo + b.saldo));
+        }
+    }
+}`}
+});
+
+Object.assign(QUIZ,{
+t7:[
+ {q:"Cuatro hilos hacen cuenta++ 100 000 veces cada uno sobre un static int, sin protección. ¿Qué sale?",o:["Siempre 400000","Normalmente menos de 400000, y distinto cada vez","Una excepción ConcurrentModificationException","No compila"],a:1,e:"No hay error: se pierden incrementos cuando dos hilos leen el mismo valor antes de que el otro escriba."},
+ {q:"¿Por qué cuenta++ no es seguro con varios hilos?",o:["Porque int no es un objeto","Porque son tres pasos (leer, sumar, escribir) y otro hilo puede colarse entre ellos","Porque ++ solo funciona en el main","Porque los hilos no comparten memoria"],a:1,e:"El planificador puede cambiar de hilo entre la lectura y la escritura."},
+ {q:"¿Qué hace falta para que haya condición de carrera?",o:["Varios núcleos","Varios hilos, un dato compartido y que al menos uno escriba","Que algún hilo use sleep","Que haya más hilos que núcleos"],a:1,e:"Si todos solo leen, o si cada hilo tiene sus datos, no hay problema. Y pasa también con un solo núcleo."},
+ {q:"En el cajero (if saldo >= cantidad … saldo -= cantidad), ¿qué hay que proteger?",o:["Solo la resta","Solo el if","El if y la resta juntos","Nada, int es atómico"],a:2,e:"Es comprobar y actuar: si solo proteges la resta, los dos hilos ya han comprobado que había saldo."},
+ {q:"Un hilo intenta entrar en un bloque synchronized cuyo cerrojo tiene otro hilo. ¿En qué estado queda?",o:["WAITING","TIMED_WAITING","BLOCKED","NEW"],a:2,e:"BLOCKED es justo esperar un monitor (cerrojo de synchronized)."},
+ {q:"¿Qué cerrojo usa un método static synchronized?",o:["this","La clase (Clase.class)","Ninguno","Un cerrojo nuevo en cada llamada"],a:1,e:"Un método synchronized normal usa this; uno static usa la clase."},
+ {q:"Cada hilo crea su propio objeto Contador y llama a su método synchronized incrementar(). ¿Se protegen entre sí?",o:["Sí, porque el método es synchronized","No: cada objeto tiene su cerrojo, así que nadie espera a nadie","Solo si el contador es final","Solo en Windows"],a:1,e:"Todos los hilos deben usar el mismo objeto (el mismo cerrojo)."},
+ {q:"Salta una excepción dentro de un bloque synchronized. ¿Qué pasa con el cerrojo?",o:["Se queda cogido para siempre","Se suelta automáticamente al salir del bloque","Lo suelta el recolector de basura","El programa se cuelga"],a:1,e:"Esa es una ventaja de synchronized frente a Lock: no te puedes olvidar de soltarlo."},
+ {q:"Cuatro hilos hacen lista.add() en un mismo ArrayList. ¿Qué puede pasar?",o:["Nada, ArrayList es seguro","Que falten elementos o salte ArrayIndexOutOfBoundsException","Que se ordene sola","Que no compile"],a:1,e:"add() también son varios pasos por dentro. Las colecciones normales no son seguras con varios hilos."}],
+t8:[
+ {q:"¿Qué significa que una operación sea atómica?",o:["Que es muy rápida","Que es indivisible: ningún hilo puede verla a medias","Que usa un cerrojo","Que solo funciona con long"],a:1,e:"incrementAndGet() lee, suma y escribe como un único paso."},
+ {q:"x vale 5. ¿Qué devuelve x.getAndIncrement() y cuánto vale x después?",o:["Devuelve 6, x vale 6","Devuelve 5, x vale 6","Devuelve 5, x vale 5","Devuelve 6, x vale 5"],a:1,e:"getAndIncrement es como x++ (devuelve el antiguo); incrementAndGet es como ++x (devuelve el nuevo)."},
+ {q:"¿Por qué un hilo nunca queda BLOCKED al usar AtomicInteger?",o:["Porque es más lento","Porque no usa cerrojos: lo hace el procesador con instrucciones especiales","Porque los hilos son demonios","Sí que queda BLOCKED"],a:1,e:"Las clases atómicas no tienen cerrojo."},
+ {q:"¿Se arregla el cajero haciendo saldo un AtomicInteger y usando addAndGet(-cantidad)?",o:["Sí, ya es atómico","No: el if y la resta siguen siendo dos pasos separados; hace falta synchronized","Sí, si además es static","Solo con getAndIncrement"],a:1,e:"Atómicas = una operación sobre una variable. Comprobar y actuar necesita un cerrojo."},
+ {q:"Tienes que contar cuántos clientes atiende un servidor con muchos hilos. ¿Qué usas?",o:["Un int static","Un AtomicInteger con incrementAndGet()","Un int local en cada hilo y no sumar nada","Un ArrayList"],a:1,e:"Una variable y una operación: el caso ideal para una atómica."},
+ {q:"Mover dinero de una cuenta a otra (restar en una, sumar en otra) con varios hilos. ¿Qué usas?",o:["Dos AtomicInteger","synchronized, porque son varias variables que cambian a la vez","Nada","Un hilo demonio"],a:1,e:"Nadie debe ver el dinero restado de una y aún sin sumar en la otra."}],
+t9:[
+ {q:"¿Diferencia entre lock() y tryLock()?",o:["Ninguna","lock() espera si está ocupado; tryLock() no espera y devuelve false","tryLock() espera siempre 1 segundo","lock() devuelve boolean"],a:1,e:"tryLock() devuelve true si lo consigue y false si está ocupado."},
+ {q:"¿Dónde va el unlock()?",o:["Al final del try","En un finally","En el catch","Después del método"],a:1,e:"El finally se ejecuta siempre: si va bien, si hay return y si salta excepción."},
+ {q:"Un hilo hace lock() y nunca hace unlock(). ¿Qué pasa?",o:["Java lo suelta al terminar el método","Los demás hilos que hagan lock() se quedan esperando para siempre","Se lanza una excepción","Nada"],a:1,e:"Con Lock eres tú quien suelta el cerrojo."},
+ {q:"¿Qué devuelve tryLock(2, TimeUnit.SECONDS)?",o:["El tiempo que ha esperado","true si consigue el cerrojo en ese tiempo, false si no","Nada","Un código de salida"],a:1,e:"Además lanza InterruptedException, porque puede esperar."},
+ {q:"¿Qué hace el true de new ReentrantLock(true)?",o:["Que sea reentrante","Que respete el orden de llegada (evita la inanición)","Que no se pueda soltar","Que vaya más rápido"],a:1,e:"Cerrojo justo: se lo da al que lleva más tiempo esperando. Por defecto no, porque es algo más rápido."},
+ {q:"Si synchronized hace lo mismo, ¿cuándo usarías un ReentrantLock?",o:["Siempre, es más moderno","Cuando necesitas no esperar, esperar con límite o respetar el orden de llegada","Nunca","Solo con hilos virtuales"],a:1,e:"Para lo normal, synchronized: más corto y no se te olvida soltar."},
+ {q:"En la taquilla con tryLock() hay 2 entradas y 4 clientes, y al final quedan entradas. ¿Por qué?",o:["Por una condición de carrera","Porque los que encuentran el cerrojo ocupado se van sin esperar","Porque falta un join","Porque el cerrojo no es static"],a:1,e:"tryLock() sin tiempo no espera nada."},
+ {q:"Un hilo espera en lock() a que otro suelte un ReentrantLock. ¿Qué estado muestra getState()?",o:["BLOCKED","WAITING","RUNNABLE","TERMINATED"],a:1,e:"BLOCKED es solo para synchronized. Con Lock el hilo queda WAITING."}],
+t10:[
+ {q:"En el productor-consumidor, ¿quién espera cuando la cola está llena?",o:["El consumidor","El productor","Nadie","El main"],a:1,e:"Lleno: espera el productor. Vacío: espera el consumidor."},
+ {q:"¿Qué hace take() si la cola está vacía?",o:["Devuelve null","Lanza una excepción","Espera hasta que haya algo","Devuelve \"FIN\""],a:2,e:"put() espera si está llena; take() si está vacía."},
+ {q:"¿Diferencia entre ArrayBlockingQueue y LinkedBlockingQueue?",o:["Ninguna","ArrayBlockingQueue tiene tamaño máximo; LinkedBlockingQueue no tiene límite","LinkedBlockingQueue no es segura","ArrayBlockingQueue no tiene put()"],a:1,e:"Con LinkedBlockingQueue sin límite, put() nunca espera."},
+ {q:"¿Hace falta synchronized para usar una BlockingQueue entre hilos?",o:["Sí, siempre","No: put() y take() ya están protegidos por dentro","Solo en put()","Solo si hay varios consumidores"],a:1,e:"Ese es el motivo de usarla en vez de wait()/notify() a mano."},
+ {q:"Un productor y tres consumidores. ¿Cuántos \"FIN\" hacen falta?",o:["1","2","3","Ninguno"],a:2,e:"Cada aviso lo saca un solo consumidor: uno por consumidor."},
+ {q:"¿Quién debe meter los \"FIN\" cuando hay varios productores?",o:["Cada productor al acabar","El primer consumidor","El main, después del join() de todos los productores","Nadie"],a:2,e:"Un productor no sabe si los demás han terminado."},
+ {q:"En la panadería (mostrador de 3, panadero rápido, cliente lento), ¿por qué el panadero acaba yendo al ritmo del cliente?",o:["Porque el cliente le avisa","Porque con el mostrador lleno put() le hace esperar a que el cliente se lleve uno","Por el planificador","Porque usa sleep(400)"],a:1,e:"La cola de tamaño limitado regula al productor sola."}],
+t11:[
+ {q:"¿Qué es un interbloqueo?",o:["Un hilo que va muy lento","Dos o más hilos que se esperan entre sí para siempre","Una excepción de los cerrojos","Que un hilo nunca consigue turno aunque los demás avanzan"],a:1,e:"Lo último es inanición. En el interbloqueo nadie de los implicados avanza."},
+ {q:"¿Cuál NO es una de las cuatro condiciones del interbloqueo?",o:["Exclusión mutua","Retener y esperar","Espera circular","Que haya más hilos que núcleos"],a:3,e:"Las cuatro: exclusión mutua, retener y esperar, sin expropiación y espera circular."},
+ {q:"¿Cuál es la forma más sencilla de evitarlo?",o:["Usar más hilos","Que todos cojan los cerrojos siempre en el mismo orden","Poner sleep antes del segundo cerrojo","Usar int en vez de Integer"],a:1,e:"Rompe la espera circular."},
+ {q:"¿Puede haber interbloqueo si cada hilo solo usa un cerrojo?",o:["Sí, siempre","No: hace falta retener uno y esperar otro","Solo con ReentrantLock","Solo con synchronized"],a:1,e:"Sin «retener y esperar» no hay interbloqueo."},
+ {q:"¿Para qué se usan setDaemon(true) y join(2000) al probar un interbloqueo?",o:["Para que vaya más rápido","Para que el main pueda avisar y el programa termine aunque los hilos sigan bloqueados","Para evitar el interbloqueo","Para que los hilos tengan prioridad"],a:1,e:"La JVM no espera a los demonios y el main solo espera 2 s."},
+ {q:"Dos hilos interbloqueados con synchronized. ¿Qué estado muestra getState()?",o:["WAITING","BLOCKED","TERMINATED","RUNNABLE"],a:1,e:"Con synchronized: BLOCKED. Con lock(): WAITING."},
+ {q:"Otra solución con Lock para escapar de un interbloqueo es…",o:["lock() dos veces","Pedir el segundo con tryLock(); si falla, soltar el primero y reintentar","new ReentrantLock(false)","Hacer join() de los dos"],a:1,e:"Rompe «retener y esperar»."},
+ {q:"¿Qué diferencia hay entre interbloqueo e inanición?",o:["Ninguna","En la inanición el programa avanza pero un hilo nunca consigue el recurso","La inanición solo pasa con procesos","El interbloqueo afecta a un solo hilo"],a:1,e:"La inanición se evita con un cerrojo justo: new ReentrantLock(true)."}],
+x0:[
+ {q:"¿Qué diferencia hay entre programa y proceso?",o:["Ninguna","El programa es el fichero en disco; el proceso es ese programa en ejecución, con PID y memoria","El proceso está en disco y el programa en memoria","Un proceso es un hilo"],a:1,e:"Un mismo programa puede dar lugar a varios procesos."},
+ {q:"Con un solo núcleo, ¿puede haber programación concurrente? ¿Y paralela?",o:["Las dos","Concurrente sí (se turnan); paralela no","Paralela sí; concurrente no","Ninguna"],a:1,e:"El paralelismo real necesita varios núcleos."},
+ {q:"Un proceso en ejecución pide leer un fichero. Cuando el disco termina, ¿a qué estado pasa?",o:["A ejecución directamente","A listo","A terminado","Se queda bloqueado"],a:1,e:"Ejecución → Bloqueado → Listo. Tiene que esperar a que el planificador le dé la CPU."},
+ {q:"Un proceso llega en t=2, tiene ráfaga 3 y termina en t=9. ¿Tiempo de espera?",o:["7","4","2","5"],a:1,e:"Retorno = 9 − 2 = 7. Espera = 7 − 3 = 4."},
+ {q:"new ProcessBuilder(\"ping -c 3 localhost\").start() falla. ¿Por qué?",o:["Falta inheritIO()","Busca un programa llamado literalmente «ping -c 3 localhost»: hay que trocearlo","Falta waitFor()","ping no existe en Java"],a:1,e:"new ProcessBuilder(\"ping\", \"-c\", \"3\", \"localhost\")."},
+ {q:"¿Por qué hay que leer la salida del hijo antes de waitFor()?",o:["Por estilo","Porque la tubería es limitada: si se llena, el hijo se bloquea y el padre en waitFor() también","Porque waitFor() borra la salida","No hace falta"],a:1,e:"Los dos se quedarían esperando para siempre."},
+ {q:"¿Qué devuelve p.waitFor() sin argumentos? ¿Y con (3, TimeUnit.SECONDS)?",o:["boolean y int","El código de salida (int) y true/false (boolean)","Nada en los dos casos","El PID y el código"],a:1,e:"Con límite, el código se pide aparte con exitValue()."},
+ {q:"Mandas datos al hijo con outputWriter() y el hijo no termina. ¿Qué falta?",o:["destroy()","Cerrar el writer","Un sleep","inheritIO()"],a:1,e:"Cerrar el flujo es la señal de fin de datos."},
+ {q:"¿Qué comparten los hilos de un proceso?",o:["Nada","La memoria (objetos y static); cada uno tiene su propia pila","Solo la pila","Solo el PID del padre"],a:1,e:"Las variables locales viven en la pila de cada hilo."},
+ {q:"Llamas a h.run() en vez de h.start(). ¿Qué pasa?",o:["Lo mismo","El código se ejecuta en el hilo actual: no se crea ningún hilo","Excepción","El hilo arranca dos veces"],a:1,e:"Solo start() crea un hilo nuevo."},
+ {q:"El main imprime el total sin hacer join() de los hilos. ¿Qué puede pasar?",o:["Nada","Que imprima antes de que acaben y salga un resultado incompleto","No compila","Los hilos se paran"],a:1,e:"join() hace que el main espere a que terminen."},
+ {q:"¿Cuándo basta con AtomicInteger y cuándo hace falta synchronized?",o:["Siempre basta AtomicInteger","Atómica: una variable y una operación. synchronized: varios pasos (comprobar y actuar) o varias variables","Siempre synchronized","Nunca hacen falta"],a:1,e:"Atómicas para contadores; cerrojo para lo demás."},
+ {q:"¿Por qué el unlock() de un ReentrantLock va en un finally?",o:["Por estilo","Para que se suelte aunque salte una excepción","Porque si no, no compila","Para que sea justo"],a:1,e:"Si no, el cerrojo puede quedarse cogido para siempre."},
+ {q:"Productor-consumidor con 2 productores y 3 consumidores. ¿Cuántos \"FIN\" y quién los pone?",o:["1, el último productor","2, uno cada productor","3, el main tras el join() de los productores","Ninguno"],a:2,e:"Uno por consumidor, y quien sabe que todos los productores han acabado."},
+ {q:"Ana coge A y luego B; Luis coge B y luego A. ¿Qué puede pasar y cómo se arregla?",o:["Condición de carrera; con AtomicInteger","Interbloqueo; cogiendo los dos en el mismo orden","Inanición; con un hilo demonio","Nada"],a:1,e:"Espera circular. Con el mismo orden desaparece."},
+ {q:"¿Cuál de estos NO entra en la prueba?",o:["Productor-consumidor","Interbloqueo","Hilos virtuales","ReentrantLock"],a:2,e:"El apartado 5 del Tema 2 (hilos virtuales) no entra."}]
+});
+
+/* enlaces internos data-go fuera del calendario */
+document.querySelectorAll('main a[data-go]').forEach(a=>{if(!a.closest("#rcal"))a.addEventListener("click",e=>{e.preventDefault();show(a.dataset.go,true);});});
 
 /* ---------- arranque ---------- */
 fillCode();
@@ -4264,7 +5465,7 @@ document.getElementById("sRun").onclick=runSim;
 document.getElementById("sPreset").onchange=e=>{loadPreset(e.target.value);if(e.target.value)runSim();};
 document.getElementById("sPractice").onchange=runSim;
 loadPreset("e6b");runSim();
-let start="r0";
+let start="x0";
 const h=(location.hash||"").slice(1);if(BLOCKS.some(b=>b.id===h))start=h;
 else{try{const t=localStorage.getItem("psp-t1-tab");if(t&&BLOCKS.some(b=>b.id===t))start=t;}catch(e){}}
 show(start,false);updateProgress();
